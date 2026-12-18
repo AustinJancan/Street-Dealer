@@ -1,0 +1,158 @@
+/* Circuit showroom and a shared visual language for the race weekend. */
+#menu #courseHero{position:relative;isolation:isolate;min-height:295px;overflow:hidden;background-position:50% 45%;border-radius:16px;border-color:color-mix(in srgb,var(--course) 56%,#142237)}
+#menu #courseHero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#050f1fec 0%,#09152694 39%,transparent 85%),linear-gradient(0deg,#061121f7,#0b182902 72%);z-index:0}
+#menu #courseHero .hero-content{z-index:3;position:relative;width:100%;pointer-events:none}
+#menu #courseHero #heroObjectives{pointer-events:auto;width:max-content;max-width:100%}
+#menu #courseHero .hero-level{z-index:4;top:12px;right:12px}
+#menu #courseHero #heroTitle{font-size:clamp(32px,5.6vw,58px);max-width:80%;text-shadow:0 2px 7px #061228dd;line-height:.95}
+#menu #courseHero #heroDescription{max-width:40%;font-size:12px;color:#e1f1ff;line-height:1.34}
+#menu #courseHero .course-map{position:relative;z-index:3}
+#menu #courseHero .hero-tags{margin-top:8px;flex-wrap:wrap;max-width:58%}
+#heroRig{position:absolute;right:4%;bottom:0;width:min(45%,385px);aspect-ratio:1.2;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s}
+#heroRig.ready{opacity:1}
+#heroRig canvas{position:relative;width:100%;height:100%;z-index:1;filter:drop-shadow(0 8px 8px #0208197f)}
+#heroRig i{position:absolute;bottom:19%;left:14%;width:72%;height:16%;border-radius:50%;border:2px solid var(--course);box-shadow:0 0 18px var(--course),inset 0 0 15px var(--course);background:#162239cf;transform:rotate(-2deg)}
+#heroRig:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,var(--course),transparent 65%);opacity:.25}
+#courseHero[data-biome=snow] #heroRig:after,#courseHero[data-biome=space] #heroRig:after,#courseHero[data-biome=city] #heroRig:after{content:'';position:absolute;inset:-42px;pointer-events:none;background:radial-gradient(circle at 18% 33%,#fff 1px,transparent 1.8px) 0 0/54px 60px,radial-gradient(circle at 80% 80%,var(--course) 1px,transparent 2px) 0 0/80px 100px;opacity:.64;animation:sdWeather 9s linear infinite}
+#courseHero[data-biome=city] #heroRig:after{opacity:.3}
+@keyframes sdWeather{to{background-position:54px 120px,0 100px}}
+#tourFlight,#inspectRig button,#flyCam button,.tuneLab button,#cardBadge,.xpGain,#splitReview,#netPulse{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.07em}
+#tourFlight{display:flex;align-items:center;justify-content:center;gap:6px;position:absolute;right:16px;bottom:12px;z-index:5;border-radius:10px;background:#061225ed;color:var(--course);border:1px solid var(--course);font-size:13px;min-height:42px;padding:0 14px}
+#inspectRig{position:absolute;bottom:12px;right:12px;display:flex;z-index:5;gap:4px}
+#inspectRig button,#flyCam button,.tuneLab button{color:white;border:1px solid #ffffff35;border-radius:10px;font-size:13px;min-height:42px;min-width:42px;background:#102136e6}
+#inspectRig button:disabled,.tuneLab button:disabled{opacity:.45}
+#flyCam{color:white;background:#081327;border-radius:22px;width:min(580px,94vw);padding:14px;border:1px solid #e7fcff3d;max-height:90dvh;overflow:auto;box-shadow:0 24px 70px #0009}
+#flyCam::backdrop{background:#020815e8}
+#flyCam header,#flyCam footer{display:flex;justify-content:space-between;align-items:center;gap:5px}
+#flyCam header{margin-bottom:14px}
+#flyCam small{display:block;font:bold 11px 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:var(--course)}
+#flyCam header b{font:italic 900 28px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+#flyCam footer button{flex:1;font-size:12px;padding:0 4px;letter-spacing:.035em}
+#flyCam button[aria-pressed=true]{border-color:var(--course);color:var(--course)}
+.flyWindow{position:relative;border-radius:13px 13px 0 0;overflow:hidden;background:#101d30}
+.flyWindow canvas{width:100%;height:auto;display:block}
+.flyWindow strong{position:absolute;bottom:10px;left:10px;background:#091421dc;padding:7px 12px;border-left:3px solid var(--course);font:800 15px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+#flyProgress{background:#16304c;height:4px;margin-bottom:12px}
+#flyProgress i,.xpRail i{display:block;height:100%;background:var(--course);transform-origin:left}
+#flyCam #flyRace,.tuneLab #commitTune{background:#c4ff45;color:#081426}
+#flyCam #flyRace{width:100%;margin-top:12px;font-size:17px}
+@media(min-width:761px){
+ #menu #courseHero .course-map{position:absolute;right:18px;top:58px;width:100px}
+ #heroRig{right:12%;bottom:-8%}
+}
+@media(max-width:760px){
+ #menu #courseHero{padding:38px 15px 14px;min-height:304px}
+ #menu #courseHero #heroTitle{max-width:100%;font-size:clamp(28px,9.4vw,42px)}
+ #menu #courseHero .hero-content .course-map{float:none;position:relative;width:88px;margin:8px 0;display:block}
+ #menu #courseHero #heroDescription{max-width:43%;font-size:11px}
+ #menu #courseHero .hero-tags{max-width:57%}
+ #menu #courseHero .hero-content .eyebrow{font-size:9px;letter-spacing:.12em}
+ #heroRig{right:-4%;width:67%;bottom:12%}
+ #tourFlight{font-size:12px;right:11px;bottom:12px;padding:0 9px}
+}
+.tuneLab{grid-column:1/-1;padding:12px;color:#c7d7e5;background:#091421;border-radius:14px;font:700 13px 'Barlow Condensed',sans-serif}
+.tuneLab label,.cardStyle label{color:#93abc5;font-size:11px;letter-spacing:.09em}
+.tuneLab select,.cardStyle select{background:#13243a;color:white;font:700 14px 'Barlow Condensed',sans-serif;padding:6px;border-radius:8px;border:1px solid #ffffff30;width:100%;margin:5px 0;min-height:38px}
+#tuneChanges{margin:.5em 0}
+#tuneChanges>div{display:grid;grid-template-columns:1fr 100px 35px;gap:5px;line-height:1.8}
+#tuneChanges em{text-align:right}
+#tuneBalance{font-size:12px}
+.up{color:#aeff68}.down{color:#ffa577}
+.tuneLab>div:last-child{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:10px}
+#hud[data-layout=focus] :is(.hx-board,.hx-score,.hx-driver,.hx-map small){display:none!important}
+#hud[data-layout=focus] .hx-map{opacity:.84;transform:scale(.8);transform-origin:right top}
+#hud[data-layout=focus] #clock{font-size:11px}
+#sideSignals{position:fixed;inset:0;pointer-events:none;z-index:8}
+#sideSignals i{position:absolute;top:53%;height:54px;width:22px;filter:drop-shadow(1px 2px 4px #000);background:#64e6ff;clip-path:polygon(0 50%,100% 0,100% 30%,60% 50%,100% 70%,100% 100%)}
+#sideSignals i:first-child{left:max(7px,env(safe-area-inset-left))}
+#sideSignals i:last-child{right:max(7px,env(safe-area-inset-right));transform:rotate(180deg)}
+#sideSignals i.near{background:#ffbf43;height:64px}
+#driveFeedback.maxSlide{border-color:#ff80eb;box-shadow:0 0 14px #ff68d381}
+#tourProfile .driverID{border:1px solid var(--badge);padding:12px;border-radius:14px;background:repeating-linear-gradient(115deg,transparent 0 17px,#ffffff09 17px 24px),linear-gradient(115deg,var(--base),#070e22)}
+#tourProfile #tourTier,#cardBadge{color:var(--badge);display:block;font-size:12px;line-height:1.4}
+#cardBadge{margin-top:4px;font-style:normal}
+.cardStyle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.cardStyle label:first-child{grid-column:1/-1}
+.cardStyle label>div{display:flex;gap:8px;margin-top:6px}
+.cardStyle button{height:38px;border-radius:9px;flex:1;border:2px solid #071222}
+.cardStyle button[aria-pressed=true]{border-color:white}
+#cupSeason>div{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#cupSeason>div>div{border:1px solid #ffffff29;border-radius:10px;background:#121f36;padding:9px}
+#cupSeason>div .won{color:#ffd356;border-color:#ffd356}
+#cupSeason h4{margin:13px 0 8px}
+#cupSeason b{font-size:14px}#cupSeason span{float:right;font-size:11px}
+#cupSeason small{display:block;opacity:.75;font-size:11px;margin-top:4px}
+#netPulse:not([hidden]),.xpGain>div:first-child,#splitReview>div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#netPulse{margin:6px 0;color:#adc9dc;font-size:13px}
+#netSlots{display:flex;gap:7px}
+#netSlots i{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;border:1px dashed #698099;color:#9bb0ce;font-style:normal}
+#netSlots .loading{background:#63ceff;color:#092139;animation:sdReady .7s alternate infinite}
+@keyframes sdReady{from{opacity:.5}to{opacity:1}}
+#netSlots .ready{background:#bdff50;color:#111e07;border-color:#fff}
+#netPing[data-link=GOOD]{color:#baff55}
+#netPing[data-link=SLOW]{color:#ffa852}
+#voteAgain[hidden],#netPulse[hidden]{display:none!important}
+#voteAgain:not([hidden])+#netStart{background:#142941;color:#fff}
+.xpGain,#splitReview{grid-column:1/-1;color:#c6e0f3;background:#0c1b30;padding:11px;border-radius:10px;font-size:13px;margin:8px 0;border:1px solid #b4ceee2b}
+.xpGain strong,.xpGain b{color:#bcff45}
+.xpGain small{font-size:11px}
+.xpRail{height:6px;background:#23384e;border-radius:6px;overflow:hidden;margin:7px 0}
+.xpRail i{background:#c4ff54}
+.prizeReveal{display:block;margin-top:9px;animation:sdUnlock .6s ease-out both}
+@keyframes sdUnlock{from{opacity:0;transform:translateY(8px)}}
+#splitReview summary{cursor:pointer;color:white}
+#splitReview small{display:block;color:#94dcff;font-size:12px;margin:6px 0 0}
+#splitReview>div{padding-top:7px}
+@media(prefers-reduced-motion:reduce){#heroRig:after,#netSlots .loading,.prizeReveal{animation:none!important}}
+#menu #courseHero .hero-content{inset:auto;left:0;top:0;bottom:auto;align-items:flex-start}
+#menu #courseHero #heroTitle{margin:10px 0 9px}
+#menu #courseHero .hero-content .course-map{margin-left:0}
+@media(min-width:761px){
+ #menu #courseHero .hero-content{left:25px;top:26px;width:62%}
+ #menu #courseHero #heroDescription{max-width:67%}
+ #menu #courseHero .hero-tags{max-width:82%}
+}
+@media(max-width:760px){
+ #menu #courseHero{height:auto;padding-top:40px}
+ #menu #courseHero .hero-content{width:100%}
+ #menu #courseHero .hero-content .course-map{position:static!important;inset:auto!important;transform:none!important;translate:none!important;margin:0 0 8px;width:85px;flex-shrink:0}
+ #menu #courseHero #heroTitle{font-size:clamp(25px,8.5vw,38px);max-width:100%}
+ #menu #courseHero .hero-tags{max-width:60%;gap:4px}
+ #menu #courseHero #heroObjectives{max-width:61%;flex-wrap:wrap;gap:4px}
+ #menu #courseHero #heroDescription{max-width:43%;line-height:1.32}
+ #heroRig{width:min(66%,262px);right:-2%;bottom:13%}
+}
+#netPanel #netPing{white-space:nowrap}
+#netPanel #netSlots{gap:4px}
+#netPanel button[hidden]{display:none!important}
+#hud[data-layout=focus] .hx-board{display:none!important}
+#hud[data-layout=focus].reportGate .hx-score{display:flex!important;animation:sdGate 1.6s both}
+@keyframes sdGate{0%{opacity:0}12%,75%{opacity:1}100%{opacity:0}}
+
+@media(max-width:760px){
+ #menu #courseHero{padding-top:38px;padding-bottom:12px;min-height:295px}
+ #menu #courseHero .hero-tags{display:none}
+ #menu #courseHero #heroTitle{font-size:clamp(21px,7.75vw,36px);letter-spacing:-.035em;line-height:1.04}
+ #menu #courseHero #heroObjectives{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;border-radius:9px;min-height:40px;margin-top:9px;max-width:55%;padding:0 9px;font:800 12px 'Barlow Condensed',sans-serif;border:1px solid #d0e5ff38;background:#081426cc}
+ #menu #courseHero #heroObjectives b{background:none;padding:0;color:#ffd354;font-size:12px}
+ #menu #courseHero #heroObjectives span,#menu #courseHero #heroObjectives em{display:none}
+ #menu #courseHero #heroObjectives:after{content:'GOALS  ›';color:white}
+ #menu #courseHero #heroDescription{max-width:45%;font-weight:500;font-size:11px;line-height:1.35}
+ #menu #courseHero .hero-content .eyebrow{color:#e7fbff}
+}
+@media(min-width:761px){
+ #menu #courseHero{height:auto;min-height:310px;padding:0 0 50px}
+ #menu #courseHero .course-map{transform:none;translate:none;left:auto;bottom:auto}
+}
+@media(prefers-reduced-motion:reduce){#hud.reportGate .hx-score{animation:none!important}}
+
+#netPanel #netPing{white-space:normal;text-align:right;max-width:58%;font-size:13px;line-height:1.3;text-transform:none;letter-spacing:.02em}
+#photoFinish:not([hidden]){position:fixed;inset:0;z-index:15;width:100%;height:100%;padding:0;border:0;border-radius:0;background:linear-gradient(#02112740,transparent 22% 68%,#020917c9);color:white;text-align:left;cursor:pointer}
+#podiumCard{position:absolute;bottom:calc(14% + env(safe-area-inset-bottom));left:50%;width:min(90%,430px);transform:translateX(-50%);display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;background:linear-gradient(105deg,#081122fa,#10223cea);border:1px solid #d8f1ff48;border-radius:14px;overflow:hidden;box-shadow:0 8px 25px #030a2044;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;animation:podiumIn .24s ease-out}
+#podiumRank{grid-row:1/3;background:#c3ff40;color:#0a1321;font:italic 900 clamp(26px,7vw,36px)/1 'Barlow Condensed',sans-serif;padding:16px 12px}
+#podiumDriver{font-size:21px;align-self:end;line-height:1}
+#podiumTrack{grid-column:2;align-self:start;letter-spacing:1px;color:#bacbe1;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#podiumTime{grid-area:1/3/3/4;font-size:20px;font-variant-numeric:tabular-nums;padding-right:14px}
+#photoFinish i{position:absolute;top:calc(5% + env(safe-area-inset-top));right:5%;background:#071223b8;border-radius:99px;padding:7px 14px;font:600 13px system-ui}
+@keyframes podiumIn{from{opacity:0;translate:0 10px}}
+@media(max-height:490px){#podiumCard{bottom:4%;width:min(52%,340px)}#podiumRank{padding:10px;font-size:24px}#podiumDriver{font-size:17px}}

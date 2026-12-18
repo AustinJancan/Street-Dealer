@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Build 20261212d — Daily Track Challenge card, in-race badge, share-result
+   button + preview modal. Additive only; remove this file + its <link> to roll back.
+   ========================================================================== */
+
+/* ---------- title-screen DAILY CHALLENGE card ---------- */
+.daily-card {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; margin: 10px 0 12px; padding: 12px 16px;
+  text-align: left; cursor: pointer; color: #eafff4;
+  font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+  background: linear-gradient(135deg, rgba(10, 42, 30, 0.82), rgba(8, 22, 18, 0.78));
+  border: 1px solid rgba(255, 209, 102, 0.55);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 20px rgba(0, 0, 0, 0.32), 0 0 24px rgba(255, 209, 102, 0.10);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15);
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.daily-card:hover, .daily-card:focus-visible { border-color: #ffd166; transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 24px rgba(0,0,0,.4), 0 0 30px rgba(255,209,102,.22); outline: none; }
+.daily-card:active { transform: translateY(0) scale(.99); }
+.daily-card .dc-ic {
+  flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  font-size: 24px; color: #1a1200; background: linear-gradient(180deg, #ffe08a, #f2b134);
+  box-shadow: 0 0 16px rgba(255, 209, 102, 0.45);
+}
+.daily-card .dc-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.daily-card .dc-kicker { font-weight: 800; font-size: 12px; letter-spacing: 2.4px; color: #ffd166; }
+.daily-card .dc-kicker i { font-style: normal; opacity: .6; margin: 0 2px; }
+.daily-card .dc-kicker b { color: #fff; font-weight: 800; }
+.daily-card strong { font-weight: 900; font-size: 26px; line-height: 1.02; letter-spacing: 1px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.daily-card small { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .4px; color: #8fe9c3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.daily-card.has-best small { color: #ffe9a8; }
+.daily-card .dc-go {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px;
+  font-weight: 900; font-size: 16px; letter-spacing: 2px; color: #1a1200;
+  background: linear-gradient(180deg, #ffe08a, #f2b134); box-shadow: 0 0 14px rgba(255, 209, 102, 0.35);
+}
+.daily-card .dc-go i { font-style: normal; font-size: 18px; }
+@media (max-width: 560px) {
+  .daily-card { gap: 10px; padding: 10px 12px; margin: 8px 0 10px; border-radius: 14px; }
+  .daily-card .dc-ic { width: 38px; height: 38px; font-size: 20px; border-radius: 10px; }
+  .daily-card strong { font-size: 22px; }
+  .daily-card .dc-kicker { font-size: 11px; letter-spacing: 1.8px; }
+  .daily-card small { font-size: 10px; }
+  .daily-card .dc-go { padding: 9px 11px; font-size: 14px; letter-spacing: 1.4px; }
+}
+
+/* ---------- subtle in-race badge ---------- */
+.daily-badge {
+  position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 14px); transform: translateX(-50%);
+  z-index: 41; pointer-events: none; padding: 3px 10px 3px 9px; border-radius: 999px;
+  font: 800 10px/1.3 'Barlow Condensed', sans-serif; letter-spacing: 2.2px; color: #ffd166;
+  background: rgba(8, 22, 18, 0.42); border: 1px solid rgba(255, 209, 102, 0.38);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: .88; text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+}
+.daily-badge[hidden] { display: none; }
+.daily-badge::before { content: '⚑ '; }
+
+/* ---------- SHARE RESULT CARD button (results overlay) ---------- */
+.share-result-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 12px 0 2px; padding: 14px 16px;
+  font: 900 19px/1 'Barlow Condensed', sans-serif; letter-spacing: 2.4px; color: #1a1200; cursor: pointer;
+  background: linear-gradient(180deg, #ffe08a, #f2b134); border: 0; border-radius: 14px;
+  box-shadow: 0 0 20px rgba(255, 209, 102, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  -webkit-tap-highlight-color: transparent;
+}
+.share-result-btn:hover { filter: brightness(1.06); }
+.share-result-btn:active { transform: scale(.985); }
+.share-result-btn.busy { opacity: .6; pointer-events: none; }
+.share-result-btn .sr-ic { font-size: 22px; }
+.daily-best-stat b { color: #ffd166; }
+
+/* ---------- preview modal ---------- */
+#shareCardModal {
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 14px;
+  background: rgba(2, 8, 6, 0.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+#shareCardModal .scm-card {
+  width: min(760px, 100%); padding: 14px; border-radius: 18px; color: #eafff4;
+  background: linear-gradient(160deg, rgba(10, 36, 27, .96), rgba(6, 16, 13, .96));
+  border: 1px solid rgba(255, 209, 102, .5); box-shadow: 0 20px 60px rgba(0, 0, 0, .55);
+  font-family: 'DM Sans', sans-serif;
+}
+#shareCardModal .scm-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+#shareCardModal .scm-head b { font: 900 18px/1 'Barlow Condensed', sans-serif; letter-spacing: 2.4px; color: #ffd166; }
+#shareCardModal .scm-x { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 15px; cursor: pointer; }
+#shareCardModal .scm-img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 12px; border: 1px solid rgba(255,209,102,.35); background: #04120c; }
+#shareCardModal .scm-cap { margin: 10px 2px 0; font-size: 13px; line-height: 1.4; color: #b8d8c9; }
+#shareCardModal .scm-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+#shareCardModal .scm-btn {
+  flex: 1 1 120px; padding: 13px 12px; border-radius: 12px; cursor: pointer; color: #eafff4;
+  font: 900 16px/1 'Barlow Condensed', sans-serif; letter-spacing: 2px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(62, 230, 160, .4);
+}
+#shareCardModal .scm-btn.gold { color: #1a1200; border: 0; background: linear-gradient(180deg, #ffe08a, #f2b134); }
+#shareCardModal .scm-toast { min-height: 18px; margin-top: 10px; text-align: center; font: 800 12px/1.2 'Barlow Condensed', sans-serif; letter-spacing: 1.8px; color: #3ee6a0; }

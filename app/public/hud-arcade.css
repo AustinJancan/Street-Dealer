@@ -1,0 +1,1748 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Barlow+Condensed:ital,wght@0,700;1,900&display=swap');
+
+/* Race-position display face. Self-hosted (single 12 KB file) because the place
+   badge is the one number the player reads at a glance mid-corner: a stubby
+   system face plus a heavy stroke turns "3RD" into an unreadable blob. Anton's
+   tall, flat-sided figures survive the outline and the small suffix sits on its
+   own baseline gap. */
+@font-face {
+  font-family: 'Anton Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/anton-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+/* ==========================================================================
+   STREET DEALER — arcade race HUD
+   Full visual replacement for the in-race interface. Owns every element that
+   sits on top of the 3D canvas. Loaded last so it wins over the legacy HUD
+   sheets; all game hooks keep their original ids.
+   ========================================================================== */
+
+#hud {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  pointer-events: none;
+  z-index: 4;
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  --hx-ink: #0a0f0d;
+  --hx-ink-2: #06100c;
+  --hx-lime: #b6ff3d;
+  --hx-lime-d: #52c21a;
+  --hx-amber: #ffcf3a;
+  --hx-orange: #ff8a1e;
+  --hx-magenta: #ff5aa8;
+  --hx-cyan: #3fe3ff;
+  --hx-red: #ff3b2f;
+  --hx-panel: rgba(9, 18, 15, 0.62);
+  --hx-panel-2: rgba(6, 13, 11, 0.86);
+  --hx-edge: rgba(255, 255, 255, 0.16);
+  --hx-outline: #120c06;
+  color: #f4ffe9;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+#hud[hidden] { display: none; }
+#hud *,
+#hud *::before,
+#hud *::after { box-sizing: border-box; }
+
+/* ---------- race progress strip ---------- */
+#hud .hx-progress {
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(3, 10, 8, 0.7);
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+#hud .hx-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(90deg, var(--hx-lime-d), var(--hx-lime) 55%, var(--hx-amber));
+  box-shadow: 0 0 12px rgba(182, 255, 61, 0.7);
+  transition: width 0.25s linear;
+}
+
+/* ==========================================================================
+   1 — RACE POSITION
+   ========================================================================== */
+#hud .hx-pos {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  transform-origin: 30% 70%;
+}
+#hud .hx-pos-num {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 0.8;
+  filter:
+    drop-shadow(0 2px 0 #6d3200)
+    drop-shadow(0 4px 0 rgba(38, 15, 0, 0.9))
+    drop-shadow(0 8px 12px rgba(0, 0, 0, 0.5));
+}
+#hud .hx-pos-num b,
+#hud .hx-pos-num span {
+  font-family: 'Anton Display', 'Arial Black', 'Barlow Condensed', Impact, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  background: linear-gradient(178deg, #fffdf4 2%, #ffe887 30%, #ffc021 58%, #ff9414 86%, #f26c00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-text-stroke: 4px var(--hx-outline);
+  paint-order: stroke fill;
+}
+#hud .hx-pos.bump .hx-pos-num { animation: hxPosBump 0.5s cubic-bezier(0.18, 1.7, 0.4, 1); }
+@keyframes hxPosBump {
+  0% { transform: scale(1) translateY(0); }
+  32% { transform: scale(1.28) translateY(-6px) rotate(-4deg); }
+  62% { transform: scale(0.96) translateY(1px) rotate(1deg); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+#hud .hx-driver {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 3px 5px;
+  border-radius: 99px;
+  background: var(--hx-panel);
+  border: 1px solid var(--hx-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 8px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+#hud .hx-driver i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hx-lime);
+  box-shadow: 0 0 8px currentColor;
+}
+#hud .hx-driver b {
+  font: 700 10.5px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #eaffd6;
+}
+#hud .hx-driver span {
+  font: 700 9px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================================
+   2 — WEAPON INVENTORY
+   ========================================================================== */
+#hud .hx-items {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+#hud .hx-slots {
+  display: flex;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(10, 20, 16, 0.5), rgba(4, 10, 8, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 16px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+#hud .hx-slot {
+  position: relative;
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 30% 12%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(170deg, #26312c 0%, #131b17 46%, #080d0a 100%);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.18),
+    inset 0 -6px 10px rgba(0, 0, 0, 0.6),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+#hud .hx-slot img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  opacity: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  transition: opacity 0.15s ease;
+}
+#hud .hx-slot > span {
+  font: 800 20px/1 'Baloo 2', sans-serif;
+  color: rgba(255, 255, 255, 0.22);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+#hud .hx-slot.rainbow {
+  background:
+    radial-gradient(120% 90% at 30% 12%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%),
+    conic-gradient(from 210deg, #ff5aa8, #ffb038, #b6ff3d, #35e0ff, #7d6bff, #ff5aa8);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+#hud .hx-slot.rainbow > span {
+  color: #fff;
+  opacity: 0.92;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+  font-size: 21px;
+}
+#hud .hx-slot.is-active {
+  width: 49px;
+  height: 49px;
+  border-color: rgba(182, 255, 61, 0.55);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.22),
+    inset 0 -8px 12px rgba(0, 0, 0, 0.55),
+    0 0 0 2px rgba(182, 255, 61, 0.28),
+    0 0 16px rgba(150, 255, 60, 0.32),
+    0 4px 10px rgba(0, 0, 0, 0.5);
+}
+#hud .hx-slot.is-active.filled {
+  border-color: var(--hx-lime);
+  animation: hxSlotGlow 2.2s ease-in-out infinite;
+}
+@keyframes hxSlotGlow {
+  0%, 100% {
+    box-shadow:
+      inset 0 2px 3px rgba(255, 255, 255, 0.24),
+      inset 0 -8px 12px rgba(0, 0, 0, 0.55),
+      0 0 0 2px rgba(182, 255, 61, 0.5),
+      0 0 18px rgba(150, 255, 60, 0.42),
+      0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow:
+      inset 0 2px 3px rgba(255, 255, 255, 0.3),
+      inset 0 -8px 12px rgba(0, 0, 0, 0.5),
+      0 0 0 2px rgba(210, 255, 120, 0.85),
+      0 0 30px rgba(160, 255, 70, 0.6),
+      0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+}
+#hud .hx-slot.pop { animation: hxSlotPop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1); }
+@keyframes hxSlotPop {
+  0% { transform: scale(0.55) rotate(-16deg); }
+  55% { transform: scale(1.16) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+#hud .hx-item-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#hud .hx-item-tag em {
+  font: 700 11px/1 'Barlow Condensed', sans-serif;
+  font-style: normal;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: rgba(234, 255, 214, 0.82);
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(4, 12, 9, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  white-space: nowrap;
+}
+#hud .hx-cp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 700 10.5px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.1px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  color: #d7ffe8;
+  background: rgba(4, 12, 9, 0.55);
+  border: 1px solid rgba(63, 227, 180, 0.3);
+  white-space: nowrap;
+}
+#hud .hx-cp b {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--hx-cyan);
+  text-shadow: 0 0 8px rgba(63, 227, 255, 0.7);
+}
+
+/* ==========================================================================
+   3 — LAP COUNTER
+   ========================================================================== */
+#hud .hx-lap {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+#hud .hx-lap-main {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 0.9;
+  filter:
+    drop-shadow(0 2px 0 #7c3a00)
+    drop-shadow(0 4px 0 rgba(46, 20, 0, 0.8))
+    drop-shadow(0 7px 10px rgba(0, 0, 0, 0.5));
+}
+#hud .hx-lap-main small {
+  font: 800 11px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  color: #fff3c4;
+  -webkit-text-stroke: 2px var(--hx-outline);
+  paint-order: stroke fill;
+}
+#hud .hx-lap-main b {
+  font: 800 italic 27px/0.9 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.5px;
+  background: linear-gradient(178deg, #fffbe0 6%, #ffe066 34%, #ffc021 68%, #ff7a12 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-text-stroke: 4px var(--hx-outline);
+  paint-order: stroke fill;
+}
+#hud .hx-lap #clock {
+  font: 700 10px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.4px;
+  color: rgba(240, 255, 233, 0.72);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+#hud .hx-lap-buttons {
+  display: flex;
+  gap: 5px;
+  margin-top: 1px;
+  pointer-events: auto;
+}
+#hud .hx-lap-buttons button {
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font: 800 11px/1 'Barlow Condensed', sans-serif;
+  color: #e9ffe0;
+  background: linear-gradient(180deg, rgba(38, 52, 44, 0.9), rgba(10, 18, 14, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+#hud .hx-lap-buttons button:active { transform: translateY(1px) scale(0.96); }
+#hud .hx-lap-buttons button.muted { color: rgba(255, 255, 255, 0.35); }
+
+/* ==========================================================================
+   4 — RACE ORDER BOARD
+   ========================================================================== */
+#hud .hx-board {
+  position: absolute;
+  top: 31%;
+  left: 10px;
+  width: 168px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  pointer-events: none;
+}
+#hud .hx-board-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 800 10px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  color: rgba(233, 255, 224, 0.72);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+#hud .hx-board-head i {
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hx-lime);
+  box-shadow: 0 0 8px rgba(182, 255, 61, 0.8);
+}
+#hud .hx-standings {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#hud .hx-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 7px 0 5px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(8, 17, 13, 0.82), rgba(8, 17, 13, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 7px rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: hxRowIn 0.3s ease both;
+  transition: transform 0.28s cubic-bezier(0.3, 1.3, 0.4, 1);
+}
+@keyframes hxRowIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+#hud .hx-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--c, #fff);
+  box-shadow: 0 0 8px var(--c, #fff);
+}
+#hud .hx-row .p {
+  width: 14px;
+  text-align: center;
+  font: 800 italic 13px/1 'Barlow Condensed', sans-serif;
+  color: #fff8dc;
+  -webkit-text-stroke: 2.5px rgba(8, 12, 9, 0.85);
+  paint-order: stroke fill;
+}
+#hud .hx-row .av {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font: 800 11px/1 'Baloo 2', sans-serif;
+  font-style: normal;
+  color: #07120d;
+  background: radial-gradient(circle at 32% 26%, #fff, var(--c, #888) 62%, rgba(0, 0, 0, 0.35));
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+}
+#hud .hx-row > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 11px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: rgba(246, 255, 236, 0.95);
+}
+#hud .hx-row.you {
+  background: linear-gradient(90deg, rgba(24, 46, 18, 0.9), rgba(14, 34, 12, 0.5));
+  border-color: rgba(182, 255, 61, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(182, 255, 61, 0.25),
+    0 0 14px rgba(160, 255, 70, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+}
+#hud .hx-row.you > span { color: #f2ffd9; font-weight: 700; }
+#hud .hx-row.stunned { opacity: 0.62; filter: saturate(0.6); }
+#hud .hx-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 2px;
+  padding: 3px 7px 4px;
+  border-radius: 7px;
+  width: fit-content;
+  background: linear-gradient(90deg, rgba(6, 14, 11, 0.7), rgba(6, 14, 11, 0.28));
+  border: 1px solid rgba(182, 255, 61, 0.18);
+}
+#hud .hx-brand b {
+  font: 800 9px/1 'Baloo 2', sans-serif;
+  letter-spacing: 0.6px;
+  color: #ecffd6;
+}
+#hud .hx-brand b span { color: var(--hx-lime); margin: 0 1px; }
+#hud .hx-brand small {
+  font: 700 6.5px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  color: rgba(182, 255, 61, 0.75);
+}
+
+/* ==========================================================================
+   5 — MINI-MAP
+   ========================================================================== */
+#hud .hx-map {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 92px);
+  right: 10px;
+  width: 112px;
+  padding: 5px 5px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(8, 18, 14, 0.62), rgba(4, 10, 8, 0.78));
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 16px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+#hud .hx-map #minimap {
+  position: static;
+  width: 100px;
+  height: 80px;
+  opacity: 1;
+  display: block;
+}
+#hud .hx-map small {
+  font: 700 7.5px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.5px;
+  color: rgba(233, 255, 224, 0.62);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   6 — SCORE + DELIVERY (secondary readouts)
+   ========================================================================== */
+#hud .hx-score {
+  position: absolute;
+  left: 10px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+#hud .hx-score-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 4px 7px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(10, 20, 16, 0.66), rgba(5, 12, 9, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 10px rgba(0, 0, 0, 0.44);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+#hud .hx-score-row small {
+  font: 700 9px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.5px;
+  color: rgba(233, 255, 224, 0.72);
+}
+#hud .hx-score-row b {
+  font: 800 17px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.4px;
+  color: #f6ffe6;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+#hud .hx-score-row span {
+  font: 700 10px/1 'Barlow Condensed', sans-serif;
+  font-style: normal;
+  color: var(--hx-amber);
+  padding-left: 2px;
+}
+#hud .hx-score-row.hot {
+  border-color: rgba(255, 207, 58, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 14px rgba(255, 190, 40, 0.3), 0 3px 10px rgba(0, 0, 0, 0.44);
+}
+#hud .hx-score-row.hot span { color: #fff3b0; text-shadow: 0 0 10px rgba(255, 210, 60, 0.8); }
+#hud .hx-score-row i {
+  position: absolute;
+  right: 8px;
+  top: -8px;
+  font: 800 12px/1 'Barlow Condensed', sans-serif;
+  font-style: normal;
+  color: var(--hx-lime);
+  text-shadow: 0 0 10px rgba(182, 255, 61, 0.9), 0 2px 3px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+#hud .hx-score-row i.show { animation: hxScorePop 0.8s ease-out; }
+@keyframes hxScorePop {
+  0% { opacity: 0; transform: translateY(4px) scale(0.8); }
+  25% { opacity: 1; transform: translateY(-6px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-20px) scale(1); }
+}
+#hud .hx-score-row.hx-score-del b {
+  font-size: 15px;
+  color: var(--hx-cyan);
+  text-shadow: 0 0 10px rgba(63, 227, 255, 0.45);
+}
+
+/* ==========================================================================
+   7 — SPEEDOMETER
+   ========================================================================== */
+#hud .hx-speed {
+  position: absolute;
+  right: 8px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 42px);
+  width: 118px;
+  height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+#hud .hx-speed #dial {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 126px;
+  opacity: 1;
+}
+#hud .hx-speed-read {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+}
+#hud .hx-speed-read b {
+  font: 800 30px/0.86 'Barlow Condensed', sans-serif;
+  letter-spacing: -0.5px;
+  color: #fff;
+  -webkit-text-stroke: 3px rgba(6, 14, 10, 0.85);
+  paint-order: stroke fill;
+  font-variant-numeric: tabular-nums;
+}
+#hud .hx-speed-read small {
+  font: 700 9px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  color: var(--hx-amber);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+#hud .hx-turbo {
+  width: 74px;
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(4, 10, 8, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 2px;
+}
+#hud .hx-turbo i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--hx-lime-d), var(--hx-lime) 60%, var(--hx-amber));
+  box-shadow: 0 0 8px rgba(182, 255, 61, 0.8);
+  transition: width 0.12s linear;
+}
+
+/* Drift charge: fills while a slide holds, blue → orange → purple at the tier
+   notches, then flashes full in the burst colour as the mini-turbo pays out. */
+#hud .hx-drift {
+  position: relative;
+  width: 84px;
+  height: 5px;
+  margin-bottom: 3px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(4, 10, 8, 0.72);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+#hud .hx-drift.on { opacity: 1; }
+#hud .hx-drift i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 4px;
+  /* background-color, not the shorthand: a var() inside `background` is the kind
+     of thing engines resolve once and keep. */
+  background-color: var(--drift, #5ec8ff);
+  box-shadow: 0 0 8px var(--drift, #5ec8ff);
+  transition: width 0.08s linear, background-color 0.12s ease;
+}
+/* Tier notches at 25% and 55%, so the player can see the next step coming. */
+#hud .hx-drift::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(25% - 1px), rgba(0, 0, 0, 0.65) 25%, transparent calc(25% + 1px)),
+    linear-gradient(90deg, transparent calc(55% - 1px), rgba(0, 0, 0, 0.65) 55%, transparent calc(55% + 1px));
+}
+#hud .hx-drift[data-tier="1"] { --drift: #5ec8ff; }
+#hud .hx-drift[data-tier="2"] { --drift: #ffa63d; }
+#hud .hx-drift[data-tier="3"] { --drift: #c07bff; }
+#hud .hx-drift[data-tier="3"] i { animation: hxDriftHot 0.5s ease-in-out infinite alternate; }
+@keyframes hxDriftHot {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.4); }
+}
+@media (max-width: 480px) {
+  #hud .hx-drift { width: 72px; height: 4px; }
+}
+
+/* ==========================================================================
+   8 — FIRE BUTTON
+   ========================================================================== */
+#hud .hx-fire {
+  position: absolute;
+  right: 14px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 148px);
+  width: 74px;
+  height: 74px;
+  padding: 0;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 50% 120%, #ff8a1e 0%, #ff3b2f 46%, #b3180f 100%);
+  border: 3px solid #1a0b06;
+  box-shadow:
+    inset 0 3px 6px rgba(255, 255, 255, 0.34),
+    inset 0 -8px 14px rgba(90, 8, 0, 0.7),
+    0 0 0 2px rgba(255, 120, 60, 0.28),
+    0 6px 16px rgba(0, 0, 0, 0.55);
+  transition: transform 0.1s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#hud .hx-fire .hx-fire-ico {
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  filter: drop-shadow(0 2px 2px rgba(80, 6, 0, 0.7));
+}
+#hud .hx-fire b {
+  font: 800 12px/1 'Barlow Condensed', sans-serif;
+  font-style: normal;
+  letter-spacing: 1.6px;
+  -webkit-text-stroke: 2.4px rgba(46, 6, 0, 0.9);
+  paint-order: stroke fill;
+}
+#hud .hx-fire small {
+  font: 700 7.5px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+#hud .hx-fire.ready {
+  animation: hxFirePulse 1.5s ease-in-out infinite;
+}
+@keyframes hxFirePulse {
+  0%, 100% {
+    box-shadow:
+      inset 0 3px 6px rgba(255, 255, 255, 0.34),
+      inset 0 -8px 14px rgba(90, 8, 0, 0.7),
+      0 0 0 2px rgba(255, 120, 60, 0.3),
+      0 0 14px rgba(255, 90, 40, 0.45),
+      0 6px 16px rgba(0, 0, 0, 0.55);
+  }
+  50% {
+    box-shadow:
+      inset 0 3px 6px rgba(255, 255, 255, 0.4),
+      inset 0 -8px 14px rgba(90, 8, 0, 0.6),
+      0 0 0 3px rgba(255, 170, 90, 0.6),
+      0 0 34px rgba(255, 110, 40, 0.85),
+      0 6px 18px rgba(0, 0, 0, 0.55);
+    filter: brightness(1.08);
+  }
+}
+#hud .hx-fire:active,
+#hud .hx-fire.firing {
+  transform: scale(0.9);
+  filter: brightness(1.28);
+}
+#hud .hx-fire.firing { box-shadow: 0 0 0 6px rgba(255, 200, 140, 0.35), 0 0 30px rgba(255, 170, 40, 0.9); }
+
+/* ==========================================================================
+   9 — CALLOUTS + CHECKPOINT FLASH
+   ========================================================================== */
+#hud #event {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 104px);
+  top: auto;
+  right: auto;
+  transform: translateX(-50%);
+  max-width: 74vw;
+  height: auto;
+  margin: 0;
+  padding: 4px 12px 5px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid var(--hx-lime);
+  background: rgba(6, 14, 11, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #eaffd0;
+  font: 700 10px/1.3 'Barlow Condensed', sans-serif;
+  font-style: normal;
+  letter-spacing: 1.1px;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.2s ease;
+}
+#hud #event:empty { opacity: 0; }
+
+#hud #cpToast {
+  position: absolute;
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 96px);
+  transform: translateX(-50%) scale(0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+#hud #cpToast b {
+  font: 800 26px/1 'Baloo 2', sans-serif;
+  letter-spacing: 1px;
+  background: linear-gradient(178deg, #fffce8 6%, #e9ff7a 40%, #b6ff3d 78%, #d8a800 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-text-stroke: 4px var(--hx-outline);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 rgba(90, 60, 0, 0.6)) drop-shadow(0 0 16px rgba(180, 255, 70, 0.7));
+}
+#hud #cpToast small {
+  font: 700 9px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 2.4px;
+  color: #d9ffb0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+#hud #cpToast.show { animation: hxCpFlash 1.05s cubic-bezier(0.2, 1.4, 0.3, 1); }
+@keyframes hxCpFlash {
+  0% { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.6); }
+  22% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.06); }
+  38% { transform: translateX(-50%) translateY(0) scale(1); }
+  78% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-4px) scale(0.98); }
+}
+
+/* ==========================================================================
+   10 — COUNTDOWN
+   ========================================================================== */
+#countdown {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 7;
+  pointer-events: none;
+  font: 800 150px/1 'Baloo 2', 'Barlow Condensed', Impact, sans-serif;
+  letter-spacing: -3px;
+  background: transparent;
+  /* gradient + chunky dark outline, arcade style */
+  background-image: linear-gradient(178deg, #fffdf0 8%, #ffe066 38%, #ffbe1a 70%, #ff6d00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-text-stroke: 7px #14100a;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 8px 0 #7a3a00) drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55));
+}
+
+/* ==========================================================================
+   11 — RESPONSIVE
+   ========================================================================== */
+@media (max-width: 400px) {
+  #hud .hx-pos-num b { font-size: 52px; }
+  #hud .hx-pos-num span { font-size: 23px; letter-spacing: 1.2px; -webkit-text-stroke-width: 1px; }
+  #hud .hx-slot { width: 38px; height: 38px; border-radius: 10px; }
+  #hud .hx-slot img { width: 29px; height: 29px; }
+  #hud .hx-slot.is-active { width: 43px; height: 43px; }
+  #hud .hx-slots { gap: 4px; padding: 4px 5px; }
+  #hud .hx-lap-main b { font-size: 23px; }
+  #hud .hx-board { width: 148px; }
+  #hud .hx-map { width: 102px; }
+  #hud .hx-map #minimap { width: 90px; height: 72px; }
+  #hud .hx-speed { width: 108px; height: 86px; }
+  #hud .hx-speed #dial { width: 112px; height: 112px; }
+  #hud .hx-speed-read b { font-size: 26px; }
+  #hud .hx-fire { width: 66px; height: 66px; bottom: calc(env(safe-area-inset-bottom, 0px) + 140px); }
+}
+
+@media (max-height: 700px) {
+  #hud .hx-pos-num b { font-size: 46px; }
+  #hud .hx-pos-num span { font-size: 17px; }
+  #hud .hx-board { top: 27%; }
+  #hud .hx-map { top: calc(env(safe-area-inset-top, 0px) + 84px); }
+  #hud .hx-fire { width: 62px; height: 62px; bottom: calc(env(safe-area-inset-bottom, 0px) + 132px); }
+  #hud .hx-speed { width: 104px; height: 80px; }
+  #hud .hx-speed #dial { width: 108px; height: 108px; }
+  #hud .hx-speed-read b { font-size: 24px; }
+  #hud .hx-row { height: 22px; }
+  #hud #event { bottom: calc(env(safe-area-inset-bottom, 0px) + 88px); }
+}
+
+/* Landscape / wide: keep the rails on the edges so the road stays clear. */
+@media (orientation: landscape) and (min-width: 620px) {
+  #hud .hx-board { top: 22%; width: 172px; }
+  #hud .hx-map { top: calc(env(safe-area-inset-top, 0px) + 96px); width: 120px; }
+  #hud .hx-map #minimap { width: 108px; height: 86px; }
+  #hud .hx-fire { width: 80px; height: 80px; bottom: calc(env(safe-area-inset-bottom, 0px) + 148px); }
+  #hud .hx-speed { width: 132px; height: 100px; }
+  #hud .hx-speed #dial { width: 138px; height: 138px; }
+  #hud .hx-score { flex-direction: row; gap: 6px; }
+  #hud #event { bottom: calc(env(safe-area-inset-bottom, 0px) + 80px); }
+}
+
+/* Portrait phones: the full race-order panel sat right across the road.
+   It now docks under the position plate as a slim edge rail of chips, so the
+   driving line, the player's kart and the incoming corners stay clear. */
+@media (orientation: portrait) and (max-width: 560px) {
+  #hud .hx-board {
+    top: calc(env(safe-area-inset-top, 0px) + 84px);
+    left: 8px;
+    width: auto;
+    gap: 2px;
+  }
+  #hud .hx-board-head { display: none; }
+  #hud .hx-standings { gap: 2px; align-items: flex-start; }
+  #hud .hx-row {
+    height: 20px;
+    width: 78px;
+    padding: 0 6px 0 5px;
+    gap: 4px;
+    border-radius: 6px;
+    background: rgba(8, 17, 13, 0.58);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 4px rgba(0, 0, 0, 0.35);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  #hud .hx-row .p { width: 10px; font-size: 10px; -webkit-text-stroke-width: 2px; }
+  #hud .hx-row .av { width: 13px; height: 13px; flex: 0 0 13px; border-radius: 4px; font-size: 8px; }
+  #hud .hx-row > span { font-size: 8.5px; letter-spacing: 0.2px; }
+  #hud .hx-row.you { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 10px rgba(160, 255, 70, 0.3); }
+}
+
+/* ==========================================================================
+   10 — NUMBERS & PLACES
+   The placement, the lap counter, the running order and the speedo now share
+   one number system: tabular figures, a hard outline, a lit face and a solid
+   dark base instead of soft blurry shadows.
+   ========================================================================== */
+
+/* ---------- position ---------- */
+#hud .hx-pos {
+  left: 11px;
+  top: calc(env(safe-area-inset-top, 0px) + 6px);
+  gap: 4px;
+}
+#hud .hx-pos-num {
+  align-items: flex-start;
+  gap: 0;
+  line-height: 0.78;
+  filter:
+    drop-shadow(0 2px 0 #6b2f00)
+    drop-shadow(0 4px 0 rgba(24, 9, 0, 0.92))
+    drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+}
+#hud .hx-pos-num b {
+  font-size: 76px;
+  letter-spacing: -5px;
+  -webkit-text-stroke-width: 6px;
+  font-variant-numeric: tabular-nums;
+}
+#hud .hx-pos-num span {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  margin: 4px 0 0 -3px;
+  -webkit-text-stroke-width: 3px;
+}
+#hud .hx-driver { gap: 6px; padding: 3px 9px 4px 6px; }
+#hud .hx-driver i { width: 9px; height: 9px; }
+#hud .hx-driver b { font-size: 12px; letter-spacing: 1.1px; }
+#hud .hx-driver span { font-size: 10px; letter-spacing: 0.7px; }
+
+/* ---------- lap counter ---------- */
+#hud .hx-lap {
+  right: 11px;
+  top: calc(env(safe-area-inset-top, 0px) + 6px);
+  gap: 4px;
+}
+#hud .hx-lap-main {
+  align-items: flex-end;
+  gap: 6px;
+  filter:
+    drop-shadow(0 2px 0 #6b2f00)
+    drop-shadow(0 4px 0 rgba(24, 9, 0, 0.92))
+    drop-shadow(0 9px 12px rgba(0, 0, 0, 0.45));
+}
+#hud .hx-lap-main small {
+  font-size: 11px;
+  letter-spacing: 2.6px;
+  margin-bottom: 6px;
+}
+#hud .hx-lap-digits {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  line-height: 0.82;
+}
+#hud .hx-lap-main .hx-lap-digits b {
+  font: 800 italic 42px/0.82 'Barlow Condensed', sans-serif;
+  letter-spacing: -0.5px;
+  background: linear-gradient(178deg, #fffbe0 6%, #ffe066 34%, #ffc021 68%, #ff7a12 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-text-stroke: 4.5px var(--hx-outline);
+  paint-order: stroke fill;
+  font-variant-numeric: tabular-nums;
+}
+#hud .hx-lap-main .hx-lap-digits b.tot {
+  font-size: 23px;
+  opacity: 0.92;
+  -webkit-text-stroke-width: 3.4px;
+}
+#hud .hx-lap-digits i {
+  font: 800 italic 22px/1 'Barlow Condensed', sans-serif;
+  color: #ffe9b0;
+  -webkit-text-stroke: 3px var(--hx-outline);
+  paint-order: stroke fill;
+  opacity: 0.9;
+}
+#hud .hx-lap #clock {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px 3px;
+  border-radius: 7px;
+  background: rgba(4, 12, 10, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- running order: real places ---------- */
+#hud .hx-board { width: 186px; }
+#hud .hx-board-head { font-size: 10.5px; letter-spacing: 2.4px; }
+#hud .hx-standings { gap: 4px; }
+#hud .hx-row {
+  height: 29px;
+  gap: 7px;
+  padding: 0 8px 0 7px;
+  border-radius: 9px;
+}
+#hud .hx-row::before { width: 4px; top: 4px; bottom: 4px; }
+#hud .hx-row .p {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  font: 800 italic 13px/1 'Barlow Condensed', sans-serif;
+  -webkit-text-stroke: 0;
+  color: #fff5da;
+  background: rgba(255, 255, 255, 0.12);
+  font-variant-numeric: tabular-nums;
+}
+#hud .hx-standings .hx-row:nth-child(1) .p {
+  background: linear-gradient(180deg, #fff0b4, #f2b81d 62%, #c8890a);
+  color: #3a2200;
+  box-shadow: 0 0 10px rgba(255, 205, 70, 0.45);
+}
+#hud .hx-standings .hx-row:nth-child(2) .p {
+  background: linear-gradient(180deg, #f7fbfe, #cdd9e2 58%, #93a4b1);
+  color: #17222b;
+}
+#hud .hx-standings .hx-row:nth-child(3) .p {
+  background: linear-gradient(180deg, #f0c49a, #c4854b 58%, #8f5a27);
+  color: #2a1608;
+}
+#hud .hx-row .av {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  border-radius: 50%;
+  font-size: 11px;
+}
+#hud .hx-row > span {
+  font-size: 12px;
+  letter-spacing: 0.8px;
+}
+#hud .hx-row.you > span { color: #f4ffd6; }
+
+/* ---------- speed + score figures ---------- */
+#hud .hx-speed-read b {
+  font-size: 36px;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+#hud .hx-speed-read small {
+  font-size: 10px;
+  letter-spacing: 2.6px;
+}
+#hud .hx-score-row b {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.4px;
+}
+#hud .hx-score-row small { letter-spacing: 1.9px; }
+
+/* ---------- compact screens ---------- */
+@media (max-width: 400px) {
+  #hud .hx-pos-num b { font-size: 62px; letter-spacing: -4px; }
+  #hud .hx-pos-num span { font-size: 19px; }
+  #hud .hx-lap-main .hx-lap-digits b { font-size: 34px; }
+  #hud .hx-lap-main .hx-lap-digits b.tot { font-size: 20px; }
+  #hud .hx-board { width: 158px; }
+  #hud .hx-row { height: 26px; gap: 6px; }
+  #hud .hx-row .p { width: 19px; height: 19px; flex: 0 0 19px; font-size: 12px; }
+  #hud .hx-row .av { width: 19px; height: 19px; flex: 0 0 19px; }
+  #hud .hx-row > span { font-size: 11px; }
+}
+@media (max-height: 700px) {
+  #hud .hx-pos-num b { font-size: 58px; }
+  #hud .hx-lap-main .hx-lap-digits b { font-size: 34px; }
+  #hud .hx-lap-main .hx-lap-digits b.tot { font-size: 20px; }
+  #hud .hx-row { height: 25px; }
+}
+@media (orientation: landscape) and (min-width: 620px) {
+  #hud .hx-row {
+    width: 88px;
+    height: 22px;
+    gap: 4px;
+    padding: 0 6px 0 4px;
+  }
+  #hud .hx-row .p { width: 16px; height: 16px; flex: 0 0 16px; font-size: 10px; border-radius: 5px; }
+  #hud .hx-row .av { width: 14px; height: 14px; flex: 0 0 14px; font-size: 8px; }
+  #hud .hx-row > span { font-size: 9px; }
+  #hud .hx-pos-num b { font-size: 48px; }
+  #hud .hx-pos-num span { font-size: 16px; }
+  #hud .hx-lap-main .hx-lap-digits b { font-size: 28px; }
+  #hud .hx-lap-main .hx-lap-digits b.tot { font-size: 18px; }
+}
+
+/* ==========================================================================
+   11 — PLACES PASS 2
+   Keep the placement numeral clear of the screen edge, stop the lap counter
+   and the clock colliding, and let the running order show full driver names.
+   ========================================================================== */
+#hud .hx-pos {
+  top: calc(env(safe-area-inset-top, 0px) + 22px);
+  left: 13px;
+}
+#hud .hx-pos-num b { font-size: 62px; letter-spacing: -4px; }
+#hud .hx-pos-num span { font-size: 19px; margin-top: 8px; }
+
+#hud .hx-lap {
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  right: 12px;
+  gap: 7px;
+}
+#hud .hx-lap-main small { margin-bottom: 8px; }
+#hud .hx-lap #clock {
+  margin-top: 1px;
+  line-height: 1.35;
+  min-width: 74px;
+  text-align: center;
+}
+
+#hud .hx-board { width: 198px; }
+#hud .hx-row { gap: 6px; padding: 0 8px 0 6px; width: 100%; }
+#hud .hx-row > span { font-size: 11.5px; letter-spacing: 0.4px; }
+
+/* the compact landscape layout used to pin each row to 88px, which left the
+   driver names with 30px and an ellipsis. Full names matter more than 60px of
+   road. */
+@media (orientation: landscape) and (min-width: 620px) {
+  #hud .hx-row { width: 100%; height: 23px; padding: 0 8px 0 6px; }
+  #hud .hx-row > span { font-size: 11px; letter-spacing: 0.5px; }
+  #hud .hx-board { width: 190px; }
+}
+
+/* ==========================================================================
+   12 — PLACES PASS 3: READABLE PLACE
+   The earlier passes fought each other here: a negative left margin dragged the
+   suffix into the numeral, a 3px stroke swallowed 18px letters and the -4px
+   tracking closed what was left, so "3RD" became one dark blob on a phone. This
+   block is last, so it settles the whole lockup: a tall condensed face, a real
+   gap, a hairline stroke on the suffix and a small lift off the numeral's
+   baseline.
+   ========================================================================== */
+#hud .hx-pos-num {
+  align-items: baseline;
+  gap: 6px;
+  line-height: 0.8;
+  filter:
+    drop-shadow(0 2px 0 #6b2f00)
+    drop-shadow(0 4px 0 rgba(24, 9, 0, 0.9))
+    drop-shadow(0 9px 13px rgba(0, 0, 0, 0.45));
+}
+#hud .hx-pos-num b,
+#hud .hx-pos-num span {
+  font-family: 'Anton Display', 'Arial Black', 'Barlow Condensed', Impact, sans-serif;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  -webkit-text-stroke: 3.6px var(--hx-outline);
+  paint-order: stroke fill;
+}
+#hud .hx-pos-num b { font-size: 64px; }
+#hud .hx-pos-num span {
+  font-size: 25px;
+  letter-spacing: 1.6px;
+  margin: 0;
+  -webkit-text-stroke-width: 1.1px;
+  transform: translateY(-4px);
+}
+
+@media (max-width: 400px) {
+  #hud .hx-board { width: 170px; }
+  #hud .hx-pos-num b { font-size: 56px; }
+  #hud .hx-pos-num span { font-size: 22px; letter-spacing: 1.4px; -webkit-text-stroke-width: 1px; }
+  #hud .hx-row > span { font-size: 10.5px; }
+}
+@media (max-height: 700px) {
+  #hud .hx-pos-num b { font-size: 52px; }
+  #hud .hx-pos-num span { font-size: 20px; }
+}
+@media (orientation: landscape) and (min-width: 620px) {
+  #hud .hx-pos-num b { font-size: 58px; }
+  #hud .hx-pos-num span { font-size: 23px; }
+}
+
+/* ==========================================================================
+   13 — MOBILE READABILITY PASS
+   The place badge was not a one-off. Four HUD generations stack in this sheet,
+   and the declarations that win for the other readouts are the same over-stroked
+   recipe: an outline wider than the letterform's own stem, drawn on condensed
+   type. A stem at 11px is about 1.3px wide, so a 2px stroke leaves nothing of the
+   fill — "LAP", "FIRE" and the 20px lap total render as solid dark marks. The
+   34px lap digit carries 4.5px of stroke on a 3.7px stem, and the 26px speed
+   figure 3px on a 2.9px stem.
+
+   Two rules here:
+   1. Outline is for display type only (~5% of the glyph size at most). Anything
+      at or under 13px gets a dark text-shadow for contrast instead of a stroke.
+   2. Secondary readouts stop hiding below 10px: the map label was 7.5px, the
+      fire hint 7.5px, the score labels 9px.
+
+   Two collisions are fixed here as well: the lap cluster's button row painted
+   under the mini-map, and the order board tucked under the position plate.
+   ========================================================================== */
+
+/* ---- lap counter + race timer ---- */
+#hud .hx-lap { gap: 5px; }
+#hud .hx-lap-main { gap: 6px; }
+#hud .hx-lap-main small {
+  font-size: 12px;
+  letter-spacing: 2.2px;
+  color: #fff6cf;
+  -webkit-text-stroke-width: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 5px rgba(0, 0, 0, 0.7);
+}
+#hud .hx-lap-main .hx-lap-digits b { -webkit-text-stroke-width: 2px; }
+#hud .hx-lap-main .hx-lap-digits b.tot { -webkit-text-stroke-width: 1.3px; opacity: 0.96; }
+#hud .hx-lap-digits i {
+  font-size: 19px;
+  -webkit-text-stroke-width: 1.4px;
+  opacity: 0.85;
+}
+#hud .hx-lap #clock {
+  font-size: 13px;
+  letter-spacing: 1px;
+  padding: 2px 6px 3px;
+  color: #f4ffe9;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(4, 12, 10, 0.72);
+}
+#hud .hx-lap-buttons { gap: 4px; margin-top: 2px; }
+#hud .hx-lap-buttons button { width: 26px; height: 26px; border-radius: 9px; font-size: 12px; }
+
+/* ---- running order: bigger names, no mid-letter cuts ---- */
+#hud .hx-board { width: 198px; }
+#hud .hx-standings { gap: 5px; }
+#hud .hx-row { height: 28px; gap: 6px; padding: 0 8px 0 7px; }
+#hud .hx-row > span {
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  text-overflow: ellipsis;
+}
+#hud .hx-row .p { font-size: 13px; }
+#hud .hx-row .av { font-size: 11px; }
+
+@media (orientation: portrait) and (max-width: 560px) {
+  /* clear the position plate's driver pill instead of sitting under it */
+  #hud .hx-board {
+    top: calc(env(safe-area-inset-top, 0px) + 100px);
+    width: 186px;
+  }
+  #hud .hx-row { height: 27px; }
+}
+
+/* ---- mini-map: the cluster above it now fits, and the track name reads ---- */
+#hud .hx-map { top: calc(env(safe-area-inset-top, 0px) + 124px); }
+#hud .hx-map small {
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  color: rgba(233, 255, 224, 0.86);
+}
+
+/* ---- speed + boost ---- */
+#hud .hx-speed-read b { -webkit-text-stroke-width: 1.6px; }
+#hud .hx-speed-read small {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  margin-top: 1px;
+}
+@media (max-width: 400px) {
+  #hud .hx-speed-read b { -webkit-text-stroke-width: 1.3px; }
+}
+#hud .hx-turbo {
+  width: 86px;
+  height: 7px;
+  margin-bottom: 3px;
+  background: rgba(4, 10, 8, 0.78);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ---- fire button ---- */
+#hud .hx-fire b {
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  -webkit-text-stroke-width: 0;
+  text-shadow: 0 1px 2px rgba(60, 4, 0, 0.95), 0 2px 6px rgba(60, 4, 0, 0.8);
+}
+#hud .hx-fire small { font-size: 10px; letter-spacing: 0.8px; opacity: 0.75; }
+@media (hover: none) {
+  /* the F key hint is meaningless on a touch screen */
+  #hud .hx-fire small { display: none; }
+}
+
+/* ---- score + deliveries ---- */
+#hud .hx-score-row small {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: rgba(240, 255, 232, 0.88);
+}
+#hud .hx-score-row b { font-size: 23px; }
+#hud .hx-score-row span { font-size: 11px; }
+#hud .hx-score-row.hx-score-del b { font-size: 16px; }
+
+/* ---- item crate label ---- */
+#hud .hx-item-tag em { font-size: 12px; letter-spacing: 1.1px; }
+#hud .hx-item-tag .hx-cp { font-size: 11px; }
+
+/* ---- checkpoint flash + event pill ---- */
+#hud #cpToast { gap: 4px; }
+#hud #cpToast b { font-size: 30px; -webkit-text-stroke-width: 1.5px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
+#hud #cpToast small { font-size: 10px; letter-spacing: 2.2px; }
+#hud #event {
+  font-size: 11.5px;
+  line-height: 1.25;
+  padding: 5px 12px 6px;
+  max-width: 80vw;
+}
+
+/* ---- landscape phones: give each readout its own lane ----
+   On a 844x390 screen the right column only has room for the lap cluster, the
+   fire button and the dial. The map used to sit at 124px, i.e. underneath the
+   fire button, with the track name printed behind FIRE. It moves to the free
+   strip above the score bar, and the order board drops clear of the position
+   plate's driver pill. */
+@media (orientation: landscape) and (min-width: 620px) {
+  #hud .hx-board { top: calc(env(safe-area-inset-top, 0px) + 108px); }
+  #hud .hx-row .av { font-size: 10px; }
+  #hud .hx-map {
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+    right: 158px;
+    width: 106px;
+    padding: 4px 4px 3px;
+  }
+  #hud .hx-map #minimap { width: 94px; height: 74px; }
+  #hud .hx-lap-main .hx-lap-digits b { -webkit-text-stroke-width: 1.4px; }
+  #hud .hx-lap-main .hx-lap-digits b.tot { -webkit-text-stroke-width: 0.9px; }
+}
+
+/* ---- short screens: the checkpoint flash stops landing on the order board ---- */
+@media (max-height: 700px) {
+  #hud .hx-lap-main .hx-lap-digits b { -webkit-text-stroke-width: 1.7px; }
+  #hud .hx-lap-main .hx-lap-digits b.tot { -webkit-text-stroke-width: 1px; }
+  #hud #cpToast { top: 40%; }
+}
+
+/* ---- 320-360px phones: four slots, the lap cluster and the plate cannot all
+   keep their desktop width, so tighten the inventory and the lap digits until
+   the "#11" pill, "SMOKE CRATE" and the timer stop touching. ---- */
+@media (max-width: 360px) {
+  #hud .hx-slots { gap: 3px; padding: 3px 4px; }
+  #hud .hx-slot { width: 30px; height: 30px; border-radius: 9px; }
+  #hud .hx-slot.is-active { width: 34px; height: 34px; }
+  #hud .hx-slot img { width: 23px; height: 23px; }
+  #hud .hx-item-tag em { font-size: 11px; letter-spacing: 0.8px; }
+  #hud .hx-item-tag .hx-cp { font-size: 10px; }
+  #hud .hx-item-tag { margin-top: -4px; }
+  #hud .hx-lap { right: 8px; }
+  #hud .hx-lap-main small { font-size: 11px; letter-spacing: 1.8px; }
+  #hud .hx-lap-main .hx-lap-digits b { font-size: 30px; -webkit-text-stroke-width: 1.5px; }
+  #hud .hx-lap-main .hx-lap-digits b.tot { font-size: 18px; -webkit-text-stroke-width: 0.9px; }
+  #hud .hx-lap-digits i { font-size: 16px; -webkit-text-stroke-width: 1.1px; }
+  #hud .hx-lap #clock { font-size: 12px; letter-spacing: 0.8px; }
+  #hud .hx-lap-buttons button { width: 24px; height: 24px; font-size: 11px; }
+}
+
+/* ==========================================================================
+   14 — THUMB CONTROLS
+   Shooting meant letting go of the wheel: the button sat 148px above the bottom
+   edge, directly over the dial, outside the arc the right thumb sweeps while it
+   steers. It now sits in the thumb corner, is 86px across with a 114px invisible
+   hit ring, and repeats while held. The speed cluster lifts out of that corner
+   to make the room.
+   ========================================================================== */
+#hud .hx-fire {
+  right: 14px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  width: 86px;
+  height: 86px;
+}
+#hud .hx-fire::after {
+  /* invisible hit ring: room for a thumb that lands slightly wide */
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
+#hud .hx-fire .hx-fire-ico { width: 30px; height: 30px; }
+#hud .hx-fire b { font-size: 14px; letter-spacing: 1.2px; }
+#hud .hx-fire.holding {
+  transform: scale(0.93);
+  filter: brightness(1.22);
+  box-shadow:
+    inset 0 3px 6px rgba(255, 255, 255, 0.4),
+    inset 0 -8px 14px rgba(90, 8, 0, 0.6),
+    0 0 0 4px rgba(255, 190, 120, 0.35),
+    0 0 26px rgba(255, 130, 50, 0.75);
+}
+#hud .hx-speed {
+  right: 10px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 132px);
+}
+
+/* ==========================================================================
+   15 — CONTROL SETUP + PATCH NOTES
+   Two sheets over the garage: one for thumb settings, one for the changelog.
+   Both are sized for a phone first: 44px targets, scrollable body, no hover.
+   ========================================================================== */
+
+/* fire size / thumb side are driven by the settings panel */
+#hud .hx-fire {
+  width: calc(86px * var(--fire-scale, 1));
+  height: calc(86px * var(--fire-scale, 1));
+}
+.fire-left #hud .hx-fire { left: 14px; right: auto; }
+.fire-left #hud .hx-score { bottom: calc(env(safe-area-inset-bottom, 0px) + 122px); }
+
+.sheet-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(3, 9, 7, 0.74);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.sheet-wrap[hidden] { display: none; }
+
+.sheet {
+  width: min(520px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(16, 30, 25, 0.98), rgba(7, 15, 12, 0.99));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #eaffd0;
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+}
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 8px;
+}
+.sheet-head .eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.4px;
+  color: rgba(182, 255, 61, 0.8);
+  text-transform: uppercase;
+}
+.sheet-head h2 {
+  margin: 2px 0 0;
+  font-family: 'Baloo 2', 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  color: #f4ffe9;
+}
+.sheet-close {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #eaffd0;
+  font-size: 16px;
+  line-height: 1;
+}
+.sheet-body {
+  padding: 4px 18px 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.sheet-foot {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 12px 18px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sheet-foot button {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1.6px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #eaffd0;
+}
+.sheet-foot .primary {
+  background: linear-gradient(180deg, #d6ff6a, #9ae028);
+  border-color: rgba(182, 255, 61, 0.9);
+  color: #0e2213;
+  box-shadow: 0 6px 18px rgba(120, 210, 40, 0.28);
+}
+
+.ctl-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ctl-row > span {
+  font-size: 11.5px;
+  letter-spacing: 1.6px;
+  color: rgba(233, 255, 224, 0.78);
+}
+.ctl-row output {
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  color: #b6ff3d;
+  font-variant-numeric: tabular-nums;
+}
+.ctl-row input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin: 2px 0 0;
+  background: transparent;
+  accent-color: #b6ff3d;
+  touch-action: pan-y;
+}
+.ctl-row input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.ctl-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #f2ffd8, #b6ff3d 60%, #5fae18);
+  border: 2px solid rgba(10, 26, 12, 0.8);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+.ctl-row input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.ctl-row input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #b6ff3d;
+  border: 2px solid rgba(10, 26, 12, 0.8);
+}
+
+.seg { display: flex; gap: 6px; }
+.seg button {
+  min-width: 52px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(233, 255, 224, 0.85);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+}
+.seg button.on {
+  background: linear-gradient(180deg, #d6ff6a, #9ae028);
+  border-color: rgba(182, 255, 61, 0.9);
+  color: #0e2213;
+}
+.sheet-note {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(233, 255, 224, 0.6);
+}
+
+.sheet-body.notes article + article { margin-top: 16px; }
+.sheet-body.notes h3 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+  letter-spacing: 1.6px;
+  color: #b6ff3d;
+}
+.sheet-body.notes h3 em {
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(233, 255, 224, 0.55);
+  margin-left: 6px;
+}
+.sheet-body.notes ul { margin: 0; padding-left: 18px; }
+.sheet-body.notes li {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #dcecd8;
+  margin-bottom: 7px;
+}
+.sheet-body.notes li b { color: #f4ffe9; }
+.sheet-body.notes li::marker { color: rgba(182, 255, 61, 0.7); }
+
+.foot-link {
+  border: 0;
+  background: none;
+  padding: 4px 2px;
+  color: rgba(182, 255, 61, 0.85);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   16 — SOUND UNLOCK PROMPT
+   Browsers refuse to start audio until the page has been touched, which left the
+   garage silent with no explanation. This badge states the requirement.
+   -------------------------------------------------------------------------- */
+.sound-prompt {
+  position: fixed;
+  left: 50%;
+  /* Round 6: top of the screen so it never covers the driver cards. */
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  bottom: auto;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(8, 20, 15, 0.86);
+  border: 1px solid rgba(182, 255, 61, 0.55);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 18px rgba(182, 255, 61, 0.25);
+  color: #e9ffd6;
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: soundPromptPulse 2.4s ease-in-out infinite;
+}
+.sound-prompt[hidden] { display: none; }
+@keyframes soundPromptPulse {
+  0%, 100% { opacity: 0.72; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.03); }
+}
+
+/* --------------------------------------------------------------------------
+   17 — NO ACCIDENTAL ZOOM
+   Hammering FIRE read as a double-tap, and the browser zoomed the whole page
+   in with no way back. Controls own their touch gestures now.
+   -------------------------------------------------------------------------- */
+#world, #pad, #hud, #hud * { touch-action: none; }
+.sheet, .sheet-body, .sound-prompt { touch-action: manipulation; }
+
+/* ---- Round 6 ---- */
+.r6-offroad{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:7;padding:6px 14px;border-radius:999px;
+  background:rgba(40,20,8,.82);border:2px solid #ffb347;color:#ffe2b8;font:900 15px/1 'Barlow Condensed',system-ui,sans-serif;
+  letter-spacing:2px;opacity:0;transition:opacity .15s;pointer-events:none}
+.r6-offroad.on{opacity:1}
+.r6-rolling{animation:r6roll .14s linear infinite}
+@keyframes r6roll{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.r6-keys{display:grid;grid-template-columns:1fr;gap:6px;margin:4px 0 10px}
+.r6-key{display:flex;align-items:center;gap:12px;font-size:16px}
+.r6-key kbd{min-width:118px;text-align:center;padding:6px 10px;border-radius:8px;background:#11241b;border:2px solid #b6ff3d;
+  color:#f4ffe6;font:900 14px/1 'Barlow Condensed',system-ui,sans-serif;letter-spacing:1px;box-shadow:0 3px 0 #0a140f}
+.r6-key span{color:#f2f7f4;font-weight:700}
+.r6-tips{font-size:14px;line-height:1.45;color:#e6efe9}
+/* Bigger, higher-contrast menu and stage cards */
+#tracks, #tracks *{text-shadow:0 1px 2px rgba(0,0,0,.65)}
+#tracks{font-size:115%}
+#tracks small, #tracks .sub, #tracks [class*="meta"]{color:#f3f7f5 !important;opacity:1 !important}

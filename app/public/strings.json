@@ -1,0 +1,393 @@
+{
+  "title": "Street Dealer",
+  "countdown": [
+    "3",
+    "2",
+    "1",
+    "GO!"
+  ],
+  "delivery": "DELIVERY COMPLETE +20",
+  "pickup": "WEAPON CRATE +1",
+  "hit": "WATCH THE CONES!",
+  "drift": "DRIFT CHARGING",
+  "boost": "EXPRESS MODE",
+  "pause": "TAKE A BREATHER.",
+  "finished": "SHIFT COMPLETE.",
+  "controls": "Three laps, three circuits, weapons on.\nTouch: drag anywhere to drive — slide left / right to steer, slide up to surge, slide down to brake. Tap anywhere, or hold the big FIRE button in the corner, to shoot — hold it and it keeps firing while you steer with your other thumb. Hard steering charges turbo by itself.\nDesktop: arrows or A / D to steer · Up / W to surge · Down / S to brake · Shift drift · Space turbo · F to fire · P pause.",
+  "swipe": "DRAG TO STEER · SLIDE UP TO SURGE · SLIDE DOWN TO BRAKE",
+  "racers": [
+    {
+      "name": "Vex",
+      "role": "VISOR CREW",
+      "accent": "#b98cff",
+      "helmet": "#7d5cff",
+      "suit": "#221a38",
+      "number": "07",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/hf_20261028_193800_ed216df4-955d-4913-a3da-8fe9ac4577c7.png",
+      "card": "/assets/cards/vex.jpg?v=12"
+    },
+    {
+      "name": "Trip",
+      "role": "CAP CREW",
+      "accent": "#3fe0d0",
+      "helmet": "#1fa79b",
+      "suit": "#0d2b30",
+      "number": "23",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/hf_20261028_193759_50417fc1-b6d7-4e06-bf21-c94475dac554.png",
+      "card": "/assets/cards/trip.jpg?v=12"
+    },
+    {
+      "name": "Freddy",
+      "role": "LIME SHIFT",
+      "accent": "#c5fa4b",
+      "helmet": "#93d61f",
+      "suit": "#1b2d12",
+      "number": "11",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/hf_20261028_194017_759368a5-f86f-4035-8b25-b8688e604463.png",
+      "card": "/assets/cards/drv_3.jpg?v=11"
+    },
+    {
+      "name": "Puff",
+      "role": "GRAFFITI RUN",
+      "accent": "#ff6b8a",
+      "helmet": "#e0345f",
+      "suit": "#34151d",
+      "number": "45",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/hf_20261028_194351_3c60667f-53c8-4d80-95ba-1a29d8b33b21.png",
+      "card": "/assets/cards/static.jpg?v=9"
+    },
+    {
+      "name": "Tiger",
+      "role": "HOOD CREW",
+      "accent": "#b6ff3d",
+      "helmet": "#8edc2e",
+      "suit": "#2c3a12",
+      "number": "77",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/cc8913c2-f6cd-40de-8ed8-729bef0eeeee.jpg",
+      "card": "/assets/cards/drv_4.jpg?v=14"
+    },
+    {
+      "name": "Beanie",
+      "role": "PIXEL CREW",
+      "accent": "#a06bff",
+      "helmet": "#7a4bff",
+      "suit": "#241a3a",
+      "number": "12",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/06d1b312-13da-4455-934f-eb96a0622307.jpg",
+      "card": "/assets/cards/drv_5.jpg?v=9"
+    },
+    {
+      "name": "Smoke",
+      "role": "HEADPHONE CREW",
+      "accent": "#ff4d3d",
+      "helmet": "#e02a1a",
+      "suit": "#12200f",
+      "number": "08",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/168fe3c2-ea55-4180-9883-dbe8c0dc58c8.png",
+      "card": "/assets/cards/drv_6.jpg?v=9"
+    },
+    {
+      "name": "Jinx",
+      "role": "VISOR CREW",
+      "accent": "#3fe0d0",
+      "helmet": "#22b3a6",
+      "suit": "#0f2a2c",
+      "number": "21",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/482af00f-432d-47fc-9f49-7ad5fd712187_resize.jpg",
+      "card": "/assets/cards/drv_7.jpg?v=9"
+    },
+    {
+      "name": "Sky",
+      "role": "FUR COAT",
+      "accent": "#4aa8ff",
+      "helmet": "#2b7fd0",
+      "suit": "#1a2a44",
+      "number": "55",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/c06681e0-7a4f-4e65-b301-f82867e1d2be.jpg",
+      "card": "/assets/cards/drv_8.jpg?v=9"
+    },
+    {
+      "name": "Foreign",
+      "role": "PUFFER CREW",
+      "accent": "#b06bff",
+      "helmet": "#8a4be0",
+      "suit": "#231534",
+      "number": "30",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/fb34cd43-11c5-4f16-a901-8408b3d5fd5d.png",
+      "card": "/assets/cards/drv_9.jpg?v=9"
+    },
+    {
+      "name": "Rook",
+      "role": "STREET UNIT",
+      "accent": "#8dff5e",
+      "helmet": "#54d12b",
+      "suit": "#12200f",
+      "number": "99",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/hf_20261122_193053_7669895c-4b4c-48cf-810c-f79d583b55b1.png",
+      "bio": "Street unit. Holds the outside line like it owes him money.",
+      "stats": {
+        "pace": 8,
+        "cornering": 6,
+        "boost": 6,
+        "weight": 7
+      },
+      "card": "/assets/cards/drv_11.jpg?v=9"
+    },
+    {
+      "name": "Zed",
+      "role": "OFF-WORLD",
+      "accent": "#7ef0ff",
+      "helmet": "#2fd6c4",
+      "suit": "#0d2026",
+      "number": "13",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/hf_20261123_013505_d7703fa8-589f-476e-abd4-20438ad671aa.png",
+      "bio": "Came down for the races, stayed for the sound system. Reads a corner before you see it.",
+      "stats": {
+        "pace": 7,
+        "cornering": 8,
+        "boost": 9,
+        "weight": 4
+      },
+      "card": "/assets/cards/drv_12.jpg?v=9"
+    },
+    {
+      "name": "Freeze",
+      "role": "ICE CREW",
+      "accent": "#8fd6ff",
+      "helmet": "#bfe9ff",
+      "suit": "#1d2b3a",
+      "number": "19",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/c0219203-97bc-468e-8752-3b509428d2b4.png",
+      "card": "/assets/cards/freeze.jpg?v=9"
+    },
+    {
+      "name": "Dr. Bong",
+      "role": "MAD SCIENCE",
+      "accent": "#8cff3d",
+      "helmet": "#2b1140",
+      "suit": "#1a0f26",
+      "number": "44",
+      "bio": "Runs the back straight on a hypothesis and a beaker. Nothing about the kart is street legal.",
+      "stats": {
+        "pace": 6,
+        "cornering": 7,
+        "boost": 10,
+        "weight": 6
+      },
+      "card": "/assets/cards/bong_char.jpg?v=9"
+    },
+    {
+      "name": "Cloudy",
+      "role": "SMOKE MASTER",
+      "accent": "#e6e0ff",
+      "helmet": "#4b2f7a",
+      "suit": "#2b2340",
+      "number": "48",
+      "bio": "Heads in the clouds, foot on the floor. The exhaust is mostly atmosphere.",
+      "stats": {
+        "pace": 9,
+        "cornering": 9,
+        "boost": 9,
+        "weight": 3
+      },
+      "card": "/assets/cards/cloudy_char.jpg?v=9"
+    }
+  ],
+  "rivals": [
+    {
+      "name": "TokeBoi",
+      "color": "#ff6b6b"
+    },
+    {
+      "name": "BlazeRider",
+      "color": "#b078ff"
+    },
+    {
+      "name": "NightOwl",
+      "color": "#5fe0f2"
+    },
+    {
+      "name": "Mossback",
+      "color": "#9ef07b"
+    },
+    {
+      "name": "Sundown",
+      "color": "#ffb066"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Frostbite Pass",
+      "blurb": "Snow level. Packed snow banks and pine ridges, with a long right sweeper and a chicane at the bottom.",
+      "spec": "SLICK · COLD",
+      "theme": "snow"
+    },
+    {
+      "name": "Coral Cay",
+      "blurb": "Island level. Turquoise coast road and palms, and a waist that flicks the wheel the other way.",
+      "spec": "WIDE · BRIGHT",
+      "theme": "island"
+    },
+    {
+      "name": "Neon Heights",
+      "blurb": "City level. Pastel towers and square downtown corners, two of them turning left.",
+      "spec": "TIGHT · TECH",
+      "theme": "city"
+    },
+    {
+      "name": "Harvest Loop",
+      "blurb": "Farm level. Crop fields and a red barn, with a hairpin hook off the back straight.",
+      "spec": "LONG · DUSTY",
+      "theme": "farm"
+    },
+    {
+      "name": "Redrock Run",
+      "blurb": "Desert level. Mesas, cacti and long S-curves that keep swapping the way you turn.",
+      "spec": "LONG · HOT",
+      "theme": "desert"
+    },
+    {
+      "name": "Midnight Grid",
+      "blurb": "Night city level. Neon towers and wet asphalt, on a staircase of alternating left-right corners.",
+      "spec": "TIGHT · GLOW",
+      "theme": "night"
+    },
+    {
+      "name": "Paradise Cove",
+      "blurb": "Beach level. A shore straight past parasols and warm water, with one hairpin round a rock.",
+      "spec": "WIDE · SANDY",
+      "theme": "beach"
+    },
+    {
+      "name": "Sunset Blvd",
+      "blurb": "SoCal streets. Long boulevards through the blocks, four square corners, palms all the way.",
+      "spec": "FLAT · FAST",
+      "theme": "socal"
+    },
+    {
+      "name": "Canopy Run",
+      "blurb": "Jungle level. Sweeping esses under a green canopy, with a mossy arch to duck through.",
+      "spec": "TIGHT · GREEN",
+      "theme": "jungle"
+    },
+    {
+      "name": "Caldera",
+      "blurb": "Volcano level. A fast ring round the crater, past glowing lava pools and black rock.",
+      "spec": "LONG · HOT",
+      "theme": "volcano"
+    },
+    {
+      "name": "Moonshot",
+      "blurb": "Moon-base level. Crater plain, one huge straight and a low-gravity arch.",
+      "spec": "WIDE · SILENT",
+      "theme": "moon"
+    },
+    {
+      "name": "Rainline",
+      "blurb": "Rain-soaked coast road, long fast arcs and a slick wet section.",
+      "spec": "FAST · WET",
+      "theme": "rain"
+    },
+    {
+      "name": "Neon Tokyo",
+      "blurb": "Rain-slick Tokyo streets at midnight: neon signage, a tight hairpin round a shrine gate and a long elevated run.",
+      "spec": "WET · NEON",
+      "theme": "city",
+      "art": "tokyo"
+    },
+    {
+      "name": "Sump Line",
+      "blurb": "Underground storm drain. Graffiti walls, standing toxic water that glows under the lamps, and no sky at all.",
+      "spec": "DAMP · TOXIC",
+      "theme": "sewer"
+    },
+    {
+      "name": "SoCal Shore",
+      "blurb": "Venice beachfront: palms, skate ramps, a boardwalk carnival and a run along the breaking surf.",
+      "spec": "SUN · SALT",
+      "theme": "beach",
+      "art": "shore"
+    },
+    {
+      "name": "Belmont Breakers",
+      "blurb": "Launch off the dunes or race the tide under the pier. Ride the wet sand between the yellow flags before the waves roll in.",
+      "spec": "SAND · SURF",
+      "theme": "beach",
+      "art": "belmont"
+    },
+    {"name": "Lab 404", "blurb": "Race through the test chamber past glowing specimen tanks.", "spec": "TEST CHAMBER", "theme": "lab404", "art": "lab404"},
+    {"name": "Yeti Mountain", "blurb": "Follow giant footprints into an icy mountain cavern.", "spec": "GLACIER", "theme": "yeti", "art": "yeti"},
+    {"name": "Los Angeles", "blurb": "Cut through the downtown skyline beneath the palms at sunset.", "spec": "DOWNTOWN LA", "theme": "losangeles", "art": "losangeles"},
+    {"name": "Clover County", "blurb": "Follow the pasture fences and catch the tailwind by the windmills.", "spec": "COUNTRYSIDE", "theme": "clover", "art": "clover"}
+  ],
+  "items": {
+    "canister": {
+      "name": "LEAF CANISTER",
+      "glyph": "◉",
+      "color": "#7dff9b"
+    },
+    "shell": {
+      "name": "RED SHELL",
+      "glyph": "◆",
+      "color": "#ff7b6b"
+    },
+    "banana": {
+      "name": "BANANA PEEL",
+      "glyph": "◒",
+      "color": "#ffd166"
+    },
+    "nitro": {
+      "name": "NITRO TANK",
+      "glyph": "⚡",
+      "color": "#69f6ff"
+    },
+    "shield": {
+      "name": "DEFLECTOR SHIELD",
+      "glyph": "◈",
+      "color": "#7fe4ff"
+    },
+    "oil": {
+      "name": "OIL SLICK",
+      "glyph": "◍",
+      "color": "#6b6f86"
+    },
+    "star": {
+      "name": "OVERDRIVE",
+      "glyph": "★",
+      "color": "#ffd166"
+    },
+    "barry": {
+      "name": "BULLET BARRY"
+    },
+    "homing": {
+      "name": "HOMING ROCKET",
+      "glyph": "➤",
+      "color": "#ff9f43"
+    },
+    "shock": {
+      "name": "SHOCK BLAST",
+      "glyph": "✷",
+      "color": "#8ce9ff"
+    },
+    "smoke": {
+      "name": "SMOKE SCREEN",
+      "glyph": "●",
+      "color": "#c9d6d0"
+    },
+    "dynamite": {
+      "name": "DYNAMITE",
+      "glyph": "✸",
+      "color": "#ff6a3d"
+    },
+    "green": {
+      "name": "GREEN SHELL",
+      "glyph": "◆",
+      "color": "#5cff7a"
+    }
+  },
+  "emptyItem": "NO CRATE",
+  "fire": "FIRE",
+  "pending": "Building the circuit…",
+  "ready": "Ready to race",
+  "stars": "STARS — every circuit carries three: ★ WIN THE RACE, ★ FINISH UNDER ITS TARGET TIME, ★ HIT ITS CARGO GOAL (deliver packages through the gates, or collect item crates).\nA star, once earned, never comes off. Three stars mean the circuit is done. Stars open that circuit's livery, karts 03 and 04 at 4 and 10 stars, and THE DISPATCH board keeps the tally.\nThe badge under the circuit name shows the three and opens THE DISPATCH. Hard steering charges turbo by itself — on a phone, slide down to brake into a tight corner."
+}

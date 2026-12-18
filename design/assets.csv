@@ -1,0 +1,7 @@
+id,role,type,description,size/ratio,style line ref,source
+hero,player-mesh,3d,white braided mascot lime delivery kart,12000 polygons,plan.md Frozen art direction,reference_media[8]
+rival,rival-mesh,3d,purple visor charcoal neon kart,8000 polygons,plan.md Frozen art direction,reference_media[7]
+menu,menu-background,image,supplied coastal racing scene,3:2,plan.md Frozen art direction,reference_media[0]
+portraits,driver-selection,image,supplied isolated kart portraits,1:1,plan.md Frozen art direction,reference_media[5-8]
+city,environment,procedural,instanced buildings palms road barriers,80 draw call total budget,plan.md Frozen art direction,code
+cover,launch-cover,image,mascot kart drift sunset,3:2,plan.md Frozen art direction,generate

@@ -1,0 +1,11 @@
+# Verification and limits
+- Production logic, type checking and bundle completed successfully.
+- 19 tests passed, including deterministic three-lap completion, resource bounds, off-phase input rejection, spectator rejection, immutability, pause/restart, delivery awards, cone hits and room protocol.
+- Initial test discovery included unrelated vendored package suites; scoped game test discovery to tests/ and reran successfully.
+- Fixed local lap coordinates for gates/pickups/cones and stable model-child references for repeated selection.
+- Model vertex inspection established hero head behind model center on Z; forward-facing assembly uses +Z.
+- Live deployment succeeded. Browser verification encountered account sign-in. No authentication workaround attempted. Local browser testing was prohibited by the browser private-address policy. No alternative routing attempted.
+- Therefore rendering FPS, mobile playability and model visual fidelity have not been verified in-browser. Mobile UI and pointer controls are implemented; no measured performance claim.
+- Cover artwork candidates were visible in generation output and the first was selected for its clear mascot and left-side sky. Dedicated final-cover image analysis was unavailable on the current plan.
+- Two distinct generated kart meshes are used across four selectable driver/livery entries, with two tint variants. No rigged body or wheel animation, no audio, no human multiplayer, no real delivery integration.
+- Playtest priorities: steering direction, chase camera, boost timing, mobile controls, resemblance to supplied characters. These need the user's browser.

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d211f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Street Dealer — Sunset Dispatch</title>
+<meta property="og:title" content="Street Dealer">
+<meta property="og:description" content="Cartoon kart racing across 20 themed circuits — Belmont Breakers, snow pass, tropic island, city streets, farm loop, desert run, a neon night finale and more — with an original N64-style soundtrack. 15 dealers, crate weapons and drift boosts.">
+<meta name="twitter:description" content="Cartoon kart racing across 20 themed circuits — Belmont Breakers, snow pass, tropic island, city streets, farm loop, desert run, a neon night finale and more — with an original N64-style soundtrack. 15 dealers, crate weapons and drift boosts.">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/75bfee63-52bb-4d85-8f41-352c4ff63236.jpg">
+
+<link rel="icon"  type="image/png" sizes="512x512" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/8725391d-8224-485e-aff9-c6d43219177b.png">
+<link rel="apple-touch-icon" sizes="192x192" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3KRL0kzZYJT4433xsMCK94OzSyw/df44ee32-c661-4d2b-a9d1-4b26c776b189.png">
+<link rel="stylesheet" href="/style.css?v=20261210"><link rel="stylesheet" href="/upgrade.css?v=20261210"><link rel="stylesheet" href="/hud-arcade.css?v=20261210"><link rel="stylesheet" href="/karts.css?v=20261215k"><link rel="stylesheet" href="/brand.css?v=20261215k"><link rel="stylesheet" href="/career.css?v=20261210"><link rel="stylesheet" href="/touch.css?v=20261210"><link rel="stylesheet" href="/levels.css?v=20261210"><link rel="stylesheet" href="/hud-chunky.css?v=20261210"><link rel="stylesheet" href="/tune.css?v=20261211e"><link rel="stylesheet" href="/hud-glass.css?v=20261212d"><link rel="stylesheet" href="/daily.css?v=20261212d">
+<link rel="stylesheet" href="/depth.css?v=20261215k">
+<link rel="stylesheet" href="/instruments.css?v=20261215k">
+<link rel="stylesheet" href="/online.css?v=20261215k">
+<link rel="stylesheet" href="/tour.css?v=20261215k">
+<link rel="stylesheet" href="/raceway.css?v=20261215k">
+<link rel="stylesheet" href="/grand-prix.css?v=20261215k">
+<link rel="stylesheet" href="/grid.css?v=20261215k">
+<link rel="stylesheet" href="/bay.css?v=20261215k">
+<link rel="stylesheet" href="/home.css?v=multi1">
+<link rel="stylesheet" href="/item-guide.css?v=1">
+<style>
+#sdKit{display:block;grid-column:1/-1;position:relative;z-index:3;background:#132139;color:white;border:1px solid #51617b;border-radius:14px;padding:12px;margin:10px 0;font:700 14px system-ui}
+#sdKit summary{cursor:pointer;color:#c4ff45;line-height:26px}#sdKit span{float:right}#sdKit label{display:flex;align-items:center;justify-content:space-between;margin:7px 0;text-transform:uppercase}#sdKit select{background:#243654;color:white;border:1px solid #63718b;border-radius:9px;padding:10px;min-width:55%;font-size:16px}#sdKit small{color:#c2d0e4}
+#sdHeat{position:fixed;pointer-events:none;left:3%;bottom:calc(62px + env(safe-area-inset-bottom));font:900 11px system-ui;color:white;background:#091120e6;border-radius:9px;padding:7px 9px;overflow:hidden;z-index:6}
+#sdHeat:after{content:'';display:block;width:var(--charge);height:4px;background:linear-gradient(90deg,#ff395b,#ffd02d);margin-top:4px}#sdHeat.hot{background:#b62c08;box-shadow:0 0 18px #ff7e29}
+</style>
+<style id="sdNoLoupe">
+/* Stop the iOS long-press selection loupe / callout over the game. */
+html,body,#world,#pad,#hud,#touch,#vignette{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#world,#pad,#touch{touch-action:none}
+input,textarea,select,[contenteditable=""],[contenteditable="true"]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important;touch-action:auto!important}
+</style>
+</head>
+<body>
+<canvas id="world"></canvas>
+<div id="vignette"></div>
+<div id="dither" aria-hidden="true"></div>
+<div id="pad" aria-hidden="true"><div id="padring"><i class="pad-arrow l">‹</i><i class="pad-arrow r">›</i></div><div id="padknob"></div></div>
+<div id="swipehint">DRAG ← → TO STEER · SWIPE UP TO BOOST · TAP TO USE ITEM</div>
+
+<main id="menu">
+  <header>
+    <a class="brand" href="/" aria-label="Street Dealer — home">
+      <span class="brand-plate">
+        <picture>
+          <source srcset="/assets/brand/wordmark.webp" type="image/webp">
+          <img class="brand-logo" src="/assets/brand/wordmark.png" alt="Street Dealer" width="307" height="200" decoding="async">
+        </picture>
+      </span>
+    </a>
+    <button type="button" id="onlineBtn" aria-label="Multiplayer · Global PvP or start or join a room">MULTIPLAYER</button>
+    <button id="sound" class="icon-button" aria-label="Toggle sound" aria-pressed="true">♪</button>
+    <button id="help" class="icon-button" aria-label="Controls, weapons and items">?</button>
+    <button id="ctlBtn" class="icon-button" aria-label="Race and control settings">⚙</button>
+  </header>
+
+  <div id="raceHub"><div class="startBox">
+  <section class="level-hero" id="courseHero" aria-label="Selected circuit preview">
+    <div class="hero-content"><div class="eyebrow"><i></i> THE STREET DEALER CHAMPIONSHIP</div>
+      <h1 id="heroTitle">FROSTBITE PASS</h1><p id="heroDescription">Snow level. Packed snow banks, ice-blue arches, pine ridges.</p>
+      <div class="hero-tags"><span id="heroSpec">SLICK · COLD</span><span id="heroTime">MIDDAY GLARE</span><span class="stage-stars" id="heroStars">☆☆☆</span><span>3 LAPS · 6 RACERS</span></div>
+      <div class="hero-objectives" id="heroObjectives" role="button" tabindex="0" aria-label="What earns the three stars on this circuit"></div>
+    </div><span class="hero-level" id="heroLevel">CIRCUIT 01 / 20</span>
+    <div class="course-map"><canvas id="courseMap" width="300" height="210" aria-label="Selected circuit route"></canvas><label>ROUTE / 3 CHECKPOINTS</label></div>
+  </section>
+
+  <div class="race-actions">
+    <button type="button" id="circuitPickerBtn" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>ALL TRACKS</button>
+    <button type="button" id="enterCourse">RACE</button>
+  </div>
+  </div>
+  <div id="hubTools">
+    <div class="hubTitle">MULTIPLAYER</div>
+    <div id="dailyRow">
+  <button id="dailyCard" class="daily-card" type="button" aria-label="Daily Challenge: race today's featured track">
+    <span class="dc-ic" aria-hidden="true">⚑</span>
+    <span class="dc-main"><span class="dc-kicker">DAILY CHALLENGE <i>·</i> <b id="dailyDate">DEC 12</b></span><strong id="dailyTrack">FROSTBITE PASS</strong><small id="dailyBest">NO TIME YET · BE THE FIRST TODAY</small></span>
+    <span class="dc-go" aria-hidden="true">RACE <i>›</i></span>
+  </button>
+
+    </div>
+  </div></div>
+  <section class="garage">
+    <div class="garage-top"><span>01 / STAGE SELECT</span><span class="stage-nav"><button id="stagePrev" aria-label="Previous stage">◀</button><span id="best">PERSONAL BEST —</span><button id="stageNext" aria-label="Next stage">▶</button></span></div>
+    <div class="tracks" id="tracks"></div>
+    <div class="garage-top second"><span>02 / CHOOSE YOUR DRIVER</span><span id="trackHint">3 LAPS EACH</span></div>
+    <div class="driver-grid" id="drivers"></div>
+    <button id="ghostBonus" type="button"><img alt="" loading="lazy" src="/assets/story/actor15.webp"><span><small>BONUS DRIVER</small>GHOST 00</span><b></b></button>
+    <div class="garage-top second"><span>03 / CHOOSE YOUR KART</span><span id="kartHint">PAINT JOBS</span></div>
+    <div class="driver-grid karts" id="karts"></div>
+    <div id="tunePanel" class="tune-panel" aria-live="polite"></div>
+    <div class="garage-top second"><span>DRIVER + KART VIEW</span><span id="driverViewName">VEX</span></div>
+    <div class="driver-view"><canvas id="driverCanvas" width="720" height="600" aria-label="Selected driver model"></canvas></div>
+    <details id="sdKit"></details><div class="launch-row">
+      <div class="controls-hint"><span>DRAG</span> TO STEER <span>SLIDE UP</span> TO SURGE <span>TAP</span> TO USE ITEM</div>
+      <button id="careerBtn" class="career-launch" type="button">
+        <span><span class="cl-star">★</span> THE DISPATCH</span>
+        <span class="cl-sub"><b id="careerBadge">0</b>/<span id="careerMax">80</span> STARS · CAREER</span>
+      </button>
+
+    </div>
+  </section>
+
+  <footer><span class="foot-note">TAP A STAGE TO CHANGE CIRCUIT</span><span class="foot-note" id="sdBuild">BUILD 20261215k</span><span><button id="notesBtn" class="foot-link">PATCH NOTES</button></span></footer>
+      <button id="start" class="primary"><span class="start-kicker" aria-hidden="true">PRESS TO RACE · 3 LAPS</span><span class="start-row"><span id="startLabel">START YOUR SHIFT</span><i class="start-arrow" aria-hidden="true">›</i></span></button>
+</main>
+<dialog id="circuitPicker" aria-labelledby="courseListTitle">
+ <div class="catalog">
+  <div class="catHead"><div><small>STREET DEALER</small><h2 id="courseListTitle">CHOOSE A CIRCUIT</h2></div><button type="button" aria-label="Close courses" id="closePicker">×</button></div>
+  <div id="circuitList"></div>
+ </div>
+</dialog>
+
+<div class="sound-prompt" id="soundPrompt" hidden>♪ TAP ANYWHERE FOR SOUND</div>
+
+<button type="button" id="photoFinish" hidden aria-label="Skip finish camera and see results"><span id="podiumCard"><b id="podiumRank"></b><strong id="podiumDriver"></strong><small id="podiumTrack"></small><time id="podiumTime"></time></span><i>Tap to skip ›</i></button>
+<section id="hud" hidden><div id="sdHeat" hidden></div>
+  <div id="sideSignals" aria-hidden="true"><i hidden></i><i hidden></i></div>
+  <div id="dailyBadge" class="daily-badge" hidden>DAILY CHALLENGE</div>
+  <div class="hx-progress" role="progressbar" aria-label="Race progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="raceProgress"></i></div>
+
+  <div class="hx-pos" id="posPlate">
+    <div class="hx-pos-num"><b id="rank">4</b><span id="rankSuffix">TH</span></div>
+    <div class="hx-driver"><i id="rankDot"></i><b id="rankName">VEX</b><span id="rankNumber">#07</span></div>
+  </div>
+
+  <div id="callout" role="status"></div><div id="returnTag" hidden></div>
+  <div class="hx-items">
+    <div class="hx-slots">
+      <!-- One slot: the game holds a single crate. The three dummy "?" boxes
+           implied an inventory that did not exist. -->
+      <div class="hx-slot is-active" id="slot0"><img id="slotIcon" alt=""><span class="sr-only" hidden></span></div>
+    </div>
+    <div class="hx-item-tag"><em id="slotName">NO ITEM</em><span class="hx-cp"><b id="cp">1 / 3</b><span id="gateRail" aria-label="Deliveries this lap"></span></span></div>
+  </div>
+
+  <!-- Lap and map share one column so the map can never ride up over the lap
+       digits, whatever size the type ends up at. -->
+  <div class="hx-topright">
+    <div class="hx-lap">
+      <div class="hx-lap-main"><small>LAP</small><span class="hx-lap-digits"><b id="lapNow">1</b><i>/</i><b class="tot" id="lapTotal">3</b></span></div>
+      <span id="clock">0:00.00</span>
+      <div class="hx-lap-buttons"><button id="soundhud" aria-label="Toggle sound" aria-pressed="true">♪</button><button id="view" aria-label="Toggle driver view" aria-pressed="false">◎</button><button id="pause" aria-label="Pause"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><rect width="4" height="14" rx="1"/><rect x="8" width="4" height="14" rx="1"/></svg></button></div>
+    </div>
+    <div class="hx-map"><canvas id="minimap" width="200" height="160"></canvas><small id="trackName">SUNSET COAST</small></div>
+  </div>
+
+  <div class="hx-board">
+    <div class="hx-board-head"><i></i>RACE ORDER</div>
+    <div class="hx-standings" id="standings"></div>
+  </div>
+
+  <div class="hx-score">
+    <div class="hx-score-row" id="scorebox"><small>SCORE</small><b id="score">0</b><span id="combo">x1.0</span><i id="scorePop"></i></div>
+    <div class="hx-score-row hx-score-del"><small>GATES</small><b id="deliveries">00</b></div>
+  </div>
+
+  <div class="hx-speed" id="speedPod">
+    <canvas id="dial" width="320" height="168" aria-hidden="true"></canvas>
+    <div class="hx-speed-read"><b id="speed">0</b><small>MPH</small></div>
+    <div class="hx-drift" id="driftMeter" data-tier="0" aria-hidden="true"><i id="driftFill"></i></div>
+    <svg id="powerArc" viewBox="0 0 100 22" aria-label="Boost charge"><path d="M8 3 Q50 33 92 3" stroke="#384a60"/><path id="powerLine" pathLength="100" d="M8 3 Q50 33 92 3" stroke="#58e5ff"/></svg>
+    <div class="hx-turbo"><i id="turbo"></i></div>
+  </div>
+
+  <button id="fire" class="hx-fire" aria-label="Fire weapon">
+    <svg class="hx-fire-ico" viewBox="0 0 32 32" aria-hidden="true">
+      <defs><linearGradient id="hxFireG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#ffd9c2"/></linearGradient></defs>
+      <rect x="11.4" y="7" width="9.2" height="18" rx="4.6" fill="url(#hxFireG)"/>
+      <rect x="13.4" y="3.2" width="5.2" height="4" rx="1.5" fill="url(#hxFireG)"/>
+      <path d="M13.2 26.4h5.6l-2.8 3.4z" fill="#fff" opacity=".92"/>
+      <path d="M14.6 12.6h2.8M14.6 16.4h2.8" stroke="#ff7a4a" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+    </svg>
+    <b>FIRE</b><small id="fireHint">TAP</small>
+  </button>
+
+  <div id="driveFeedback" hidden><span>»</span><b></b><i></i></div>
+  <div id="tideCue" hidden aria-hidden="true"></div>
+  <div id="jumpCue" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" d="M2 9 12 2l10 7v5L12 7 2 14zm0 9 10-7 10 7v5l-10-7-10 7z"/></svg><b></b><strong></strong><i></i></div>
+  <div id="event"></div>
+  <div id="overdrive" hidden><b>OVERDRIVE</b><span id="overdriveTime">6.0</span><small>SEC</small></div>
+  <div id="overdrivePulse" aria-hidden="true"></div>
+  <div id="cpToast"><b>CHECKPOINT!</b><small>+20 TURBO</small></div>
+</section>
+
+<div id="countdown" hidden>3</div>
+
+<div class="sheet-wrap" id="ctlPanel" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Race and control settings">
+    <div class="sheet-head">
+      <div><div class="eyebrow">SETUP</div><h2>SETTINGS</h2></div>
+      <button class="sheet-close" id="ctlClose" aria-label="Close settings">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="ctl-row race-quality">
+        <span>RACE GRAPHICS</span>
+        <div class="seg" id="ctlGraphics" role="group" aria-label="Race graphics" aria-describedby="graphicsHint">
+          <button type="button" data-quality="auto">AUTO</button>
+          <button type="button" data-quality="performance">PERFORMANCE</button>
+          <button type="button" data-quality="balanced">BALANCED</button>
+          <button type="button" data-quality="ultra">ULTRA</button>
+        </div>
+        <small id="graphicsHint" aria-live="polite"></small>
+      </div>
+      <div class="ctl-row">
+        <span>RACE HUD</span>
+        <div class="seg" id="ctlRaceHud" role="group" aria-label="Race display">
+          <button data-layout="focus">FOCUS</button><button data-layout="full">FULL</button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <span>STEERING</span>
+        <div class="seg" id="ctlSteerMode" role="group" aria-label="Steering style">
+          <button data-mode="drag" class="on">DRAG</button><button data-mode="stick">STICK</button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <span>STEERING SENSITIVITY</span><output id="ctlSteerOut">1.00×</output>
+        <input id="ctlSteer" type="range" min="0.6" max="1.5" step="0.05" value="1" aria-label="Steering sensitivity">
+      </div>
+      <div class="ctl-row">
+        <span>FIRE BUTTON</span>
+        <div class="seg" id="ctlFireBtn" role="group" aria-label="Show fire button">
+          <button data-show="on" class="on">ON</button><button data-show="off">OFF</button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <span>FIRE BUTTON SIZE</span>
+        <div class="seg" id="ctlSize" role="group" aria-label="Fire button size">
+          <button data-size="0.85">S</button><button data-size="1" class="on">M</button><button data-size="1.18">L</button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <span>FIRE THUMB</span>
+        <div class="seg" id="ctlSide" role="group" aria-label="Fire thumb side">
+          <button data-side="right" class="on">RIGHT</button><button data-side="left">LEFT</button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <span>MUSIC VOLUME</span><output id="ctlMusicOut">55%</output>
+        <input id="ctlMusic" type="range" min="0" max="1" step="0.05" value="0.55" aria-label="Music volume">
+      </div>
+      <div class="ctl-row">
+        <span>RACE EFFECTS</span><output id="ctlEffectsOut">90%</output>
+        <input id="ctlEffects" type="range" min="0" max="1" step="0.05" value="0.9" aria-label="Race effects volume">
+      </div>
+      <div class="ctl-row">
+        <span>AUTO-THROTTLE</span>
+        <div class="seg" id="ctlAuto" role="group" aria-label="Auto throttle">
+          <button data-auto="on" class="on">ON</button><button data-auto="off">OFF</button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <span>TAP TRACK TO FIRE</span>
+        <div class="seg" id="ctlTap" role="group" aria-label="Tap track to fire">
+          <button data-tap="on" class="on">ON</button><button data-tap="off">OFF</button>
+        </div>
+      </div>
+      <p class="sheet-note"><b>WEAPONS.</b> LEAF CANISTER fires straight ahead; RED SHELL does the same but faster and hits harder; BANANA PEEL drops in front of you as a trap; OIL SLICK drops behind you and spins whoever follows; NITRO TANK and OVERDRIVE are speed, not projectiles; SHIELD eats one incoming hit. HOMING ROCKET is thrown forward and bends toward the nearest kart ahead, so it is the answer to a rival who keeps changing line. SHOCK BLAST has no projectile: every rival on the circuit loses five kart lengths at once and is stunned — best used in a pack, wasted from the lead. Cargo crates re-arm every few seconds; the fire button is dark until you have something in hand.</p>
+  <p class="sheet-note">Drag anywhere on the road to steer. After a wide turn, slide your thumb back to change direction. Lift to straighten. Swipe up to boost. Tap with a second thumb to use an item while steering. Stick mode also gives you throttle control. Higher sensitivity needs less thumb travel. Settings are saved on this device.</p>
+    </div>
+    <div class="sheet-foot">
+      <button id="ctlReset" class="ghost">RESET</button>
+      <button id="ctlDone" class="primary small">DONE</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="notesPanel" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Patch notes">
+    <div class="sheet-head">
+      <div><div class="eyebrow">CHANGELOG</div><h2>PATCH NOTES</h2></div>
+      <button class="sheet-close" id="notesClose" aria-label="Close patch notes">✕</button>
+    </div>
+    <div class="sheet-body notes">
+      <article>
+        <h3>Race update <em>Slipstream</em></h3>
+        <ul>
+          <li>Follow a kart closely for 0.6 seconds to earn a short burst of speed. Pull alongside to pass.</li>
+          <li>Hold a drift to build charge. Straighten up to release the boost.</li>
+          <li>Open All Tracks to jump to an unlocked course. Race starts with the driver and kart you selected.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Stage 16 <em>Belmont Breakers</em></h3>
+        <ul>
+          <li>Race the shoreline from your first visit. Take the left dune under the pier or chase the yellow flags on the sandbar when the water recedes.</li>
+          <li>Jump the inlet and watch for the higher tide on lap three. Earn a star to unlock the Sea Glass paint job.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Pass 2 <em>3D polish</em></h3>
+        <ul>
+          <li><b>Golden-hour light.</b> Warmer sun, crisper sky fill and palette-matched haze on every circuit; Frostbite Pass gets the full alpine glow.</li>
+          <li><b>Glossy road.</b> A soft sheen on the tarmac so the lanes read clearer under the sun.</li>
+          <li><b>Glowing boost chevrons.</b> Cyan, streaming forward along every speed pad.</li>
+          <li><b>Twin exhaust flames.</b> They flare when you boost or drift.</li>
+          <li><b>Softer snow.</b> Round, drifting flakes on the snow stages.</li>
+        </ul>
+      </article>
+            
+
+            <article>
+        <h3>Three new vehicles — LIME VAN, HOVER BIKE, HOVER BOARD</h3>
+        <ul>
+          <li><b>The grid is fifteen karts now.</b> LIME VAN unlocks at 44 stars, HOVER BIKE at 48 and HOVER BOARD at 52, so the ladder has somewhere to go past the saucer.</li>
+          <li><b>The van shoves.</b> It carries 2.6x the collision mass of a normal kart: bump a rival and they are displaced nearly three kart lengths instead of one. Heavy, but it clears a line.</li>
+          <li><b>The bike turns harder.</b> 1.28x steering rate with 1.10x grip, so it leans into a corner and holds it rather than washing wide.</li>
+          <li><b>The board is loose on purpose.</b> 1.5x steering with 0.72 grip: skittish, easy to over-rotate, quick to flick.</li>
+          <li><b>Front three-quarter art.</b> Hover a kart in the garage and the card flips to a front view; leave it and the rear view returns.</li>
+        </ul>
+      </article>
+<article>
+        <h3>1.20 <em>drift charge</em></h3>
+        <ul>
+          <li><b>Hold the slide, get paid.</b> A drift now builds a charge in three tiers — blue at 25, orange at 55, purple at 85. Let go straight and it pays out as a mini-turbo sized by the tier: about a third of a second at blue, a full second at purple. It comes out of the slide, not the turbo bar.</li>
+          <li><b>You can see it building.</b> Sparks come off the rear tyres in the tier colour, and a charge bar sits above the turbo bar with notches at each tier, filling in that colour as you hold. While the burst pays out the bar reads full.</li>
+          <li><b>Release badly and you lose it.</b> Letting the drift die into a cone, or being hit, spends the charge with no payout.</li>
+          <li><b>No farming one corner.</b> The charge is spent the moment you let go, so tapping the wheel on and off cannot stack bursts out of a single slide.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.19 <em>engine and levels</em></h3>
+        <ul>
+          <li><b>The motor has a voice now.</b> Four stacked sources through a soft clipper: two saws a few cents apart for the crank, a square sub for the bottom end and a quiet valve whine on top. Two cascaded lowpasses open with the pedal, so the engine sounds loaded rather than just higher-pitched, and a sine on the exhaust level gives the chug of a single-cylinder four-stroke.</li>
+          <li><b>Load, not just speed.</b> The engine reacts to the pedal, so braking dulls it and standing on the throttle opens it up, even at the same speed.</li>
+          <li><b>Two noise layers.</b> A low rumble follows the revs, and a separate tyre scrub band cuts in on a drift, so the slide reads over the motor instead of replacing it.</li>
+          <li><b>Every circuit keeps its own cue.</b> All six are wired and checked — Frostbite, Coral Cay, Neon Heights, Harvest Loop, Redrock Run and Midnight Grid each start their own track on the green light. The final-lap lift, the first-place mix and the finish stingers are back with them.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.18 <em>one cue</em></h3>
+        <ul>
+          <li><b>One cue at a time.</b> A retry, a blocked start or the buffer fallback could leave the previous copy of the loop running and start another over it, which is what made the menu sound like two songs at once. Starting a cue now stops whatever was playing first, and a start already in flight is left alone.</li>
+          <li><b>The note says what the mixer is doing.</b> Solid lime means the cue is playing, a dark note means it is waiting for your first tap, a red cross means sound is off. It is the master switch for the whole mix, engine included.</li>
+          <li><b>Phones play the cue through a media element.</b> iOS silences Web Audio with the ring/silent switch; the media channel keeps playing, so the menu tune is heard with the phone on silent.</li>
+          <li><b>Drivers sit in the kart.</b> The turntable places each driver by his grip, so his hands land on the wheel instead of hovering behind it.</li>
+          <li><b>The route map steps aside on a phone.</b> It sat on top of the three star goals; on small screens it now stays out of the way so those goals are readable.</li>
+          <li><b>Prizes, simplified.</b> GARAGE PRIZES is four kart rows plus one strip of livery swatches, not a list of eight lookalike cards.</li>
+          <li><b>No frame around the mark.</b> The wordmark stands on the header by itself.</li>
+          <li><b>Fresh files on every load.</b> The page now asks for its script and styles with a build stamp, so a reload can never leave you on an older build.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.17 <em>read the board</em></h3>
+        <ul>
+          <li><b>Those stars are yours now.</b> The stars on a stage card and next to the circuit name were a fixed decorative ramp — which is why they looked random. They now show the stars actually earned on that circuit: three at start, empty until you race it.</li>
+          <li><b>The three stars, spelled out.</b> A strip under the circuit name says what they are for this circuit — win the race, finish under its target time, hit its cargo goal (gates, or crates on the crate circuits) — and tapping it opens THE DISPATCH, where each objective is tracked and the rewards live.</li>
+          <li><b>The handbook explains stars.</b> The ? sheet now closes with what a star is worth, how they unlock liveries and karts 03 and 04, and how turbo charges.</li>
+          <li><b>The turntable carries the kart.</b> The garage preview used to rotate the driver on an invisible seat. It now rotates the driver sitting in the kart you picked — livery included — so the machine is part of the choice, and picking a kart rebuilds the view instead of leaving the old one spinning.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.16 <em>thumb work</em></h3>
+        <ul>
+          <li><b>Brake with your thumb.</b> Slide down while steering and the kart slows into the corner; keep the slide down and the brake stays on. Slide up, as before, to spend turbo. Neither gesture fires on a diagonal steer, so braking and turning share one thumb.</li>
+          <li><b>The lights no longer lock you out.</b> You can plant your thumb during the countdown and the kart answers the instant the green light lands. It used to ignore the pad for most of a second after GO.</li>
+          <li><b>Full lock fits your screen.</b> The steering throw is measured from the glass, so a big phone, a small phone and a tablet all reach full lock in one comfortable thumb sweep.</li>
+          <li><b>Steering answers faster where it counts.</b> Flicking back the other way and letting go both ease quicker, while building into a corner stays smooth. A thumb resting exactly on the dead zone no longer makes the kart twitch between straight and turning.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.15 <em>the dispatch</em></h3>
+        <ul>
+          <li><b>A career, not just a stage list.</b> THE DISPATCH is a season board over all six circuits. Every circuit carries three star objectives: win the race, beat its target time, and hit its cargo goal. Stars never come back off the board.</li>
+          <li><b>Prizes you earn.</b> Touching a circuit unlocks its livery for your kart; karts 03 and 04 open at 4 and 10 stars. Progress and the fitted livery are saved on this device.</li>
+          <li><b>Ranks.</b> The board tracks your standing from ROOKIE to KINGPIN as the stars add up, and the result card shows what you banked after every race.</li>
+          <li><b>Item boxes speak up.</b> Driving through a crate now plays a rising four-note chime, so a weapon pickup sounds different from a checkpoint.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.14 <em>the soundtrack update</em></h3>
+        <ul>
+          <li><b>Six new original cues, one per circuit.</b> Frostbite is sleigh bells and bright piano; Coral Cay is steel drums and congas; Neon Heights is funky nineties arcade hip-hop; Harvest Loop is banjo and honky-tonk; Redrock Run is western surf guitar; After Midnight is the championship: brass, power chords and fast drums. All instrumental, all written for this game.</li>
+          <li><b>The music races with you.</b> It kicks in on the green light, the final lap speeds the loop up and drops in extra percussion, and first place opens the mix so the cue reads triumphant. A victory fanfare or a deflating trombone closes the race.</li>
+          <li><b>Seamless loops.</b> Every cue is cut on a crossfaded loop point, so a three-lap race never hits a gap, a fade or a restart — crashes and respawns do not touch it.</li>
+          <li><b>Music volume in settings.</b> The gear sheet now has a MUSIC VOLUME slider, saved on the device, and the music ducks under crashes, weapons and the finish stingers so the engine always cuts through.</li>
+          <li><b>New mark.</b> The header is now the stacked cartridge-label lockup: gold STREET with the crown, six-colour DEALER, on a sunset label plate.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.13 <em>six soundtracks</em></h3>
+        <ul>
+          <li><b>Every circuit has its own track.</b> Frostbite Pass is glossy cold synthwave; Coral Cay is steel pans and bongos; Neon Heights is city synthwave; Harvest Loop is banjo and fiddle hoedown; Redrock Run is desert surf guitar; After Midnight is drum and bass. Two and a half minutes each, instrumental, and each one starts from the top when you race that circuit.</li>
+          <li><b>No more re-pitched loop.</b> The single tempo-shifted cue is gone, so a level is identified by its music as well as its scenery.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.12 <em>defend and spill</em></h3>
+        <ul>
+          <li><b>Deflector shield.</b> A bubble that eats the next incoming shell. Firing it arms one charge; when it takes a hit it blooms and the kart keeps its speed.</li>
+          <li><b>Oil slick.</b> Drops behind you and waits. The first rival that drives over it spins out and loses ground.</li>
+          <li><b>Balanced per circuit.</b> Pads pay more and the nitro lasts longer on the one and two star circuits, and the incoming warning is longer there too; the three star circuits trim all three so the same weapons still bite.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.11 <em>faster, louder</em></h3>
+        <ul>
+          <li><b>Speed pads.</b> A glowing chevron strip every straight, alternating sides of the road: run over one and it pays turbo plus a shove forward.</li>
+          <li><b>BOOST</b> joins the crates. Fire it and the engine lights for a second and a half instead of throwing anything.</li>
+          <li><b>Shots read at speed.</b> Shells, bananas and cans are drawn larger, float higher and carry a halo on the tarmac, so you can see what is in front of you and what just hit you.</li>
+          <li><b>Warning first.</b> A rival lining up a shot now flashes INCOMING before it lands.</li>
+          <li><b>Full throttle by default.</b> DRAG steering holds the throttle open, so there is nothing to press to be quick.</li>
+          <li><b>Clean screen.</b> The steering rail no longer draws during a race, the fire button can be switched off, and each circuit plays the race cue at its own tempo and pitch.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.10 <em>point it in</em></h3>
+        <ul>
+          <li><b>The kart points into the corner.</b> The nose, the front wheels and the drift slip all follow the way the kart is actually sliding now, so a bend reads as front-end steering instead of the rear wheels dragging it round. A drift holds the nose further round than grip does.</li>
+          <li><b>Quieter steering rail.</b> Smaller and dimmer, and it settles to a ghost while your thumb is still, brightening again as soon as you move it.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.9 <em>two thumbs</em></h3>
+        <ul>
+          <li><b>Drag steering.</b> Touch anywhere clear of the buttons and slide left or right: the farther you slide, the harder the kart turns, and letting go straightens it. The kart cruises in this mode, so one thumb steers while the other fires. Flick up while holding to spend turbo.</li>
+          <li><b>STICK steering</b> is still in Control Setup for anyone who wants the two-axis thumbstick and a hand throttle.</li>
+          <li><b>Karts touch each other.</b> Contact knocks the other kart off its line and costs a little pace — rivals can no longer be driven through.</li>
+          <li><b>Start line</b> is a single strip of painted checks instead of a grid of raised blocks, so the seams are gone.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.8 <em>new paint</em></h3>
+        <ul>
+          <li><b>New logotype.</b> The header wordmark is set in a chunky cartridge-era display face with a cream-to-lime chrome fill, a navy outline and a hard three-step extrusion. The asterisk between the words is now a drawn mark, so it no longer depends on a symbol glyph the device may not have.</li>
+          <li><b>Cleaner frame.</b> The platform pill that sat in the bottom corner is gone, so the fire thumb has the corner to itself.</li>
+          <li><b>New cover.</b> The store card carries the wordmark and the artwork only.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.7 <em>smooth lines</em></h3>
+        <ul>
+          <li><b>Kart body restored.</b> The wheel cut kept leaving a ring of tread in the chassis, so the karts render whole again, exactly as modelled. Wheels will roll once the models are re-exported with the wheels as separate objects.</li>
+          <li><b>Calmer pace.</b> Cruise sits in the low 60s and a full thumb reaches the mid 70s. Boost is now a deliberate burst — top of the throttle, pointing straight, while the turbo bar lasts — taking you toward 90.</li>
+          <li><b>Smoother handling.</b> Steering and throttle ease in more gently, the kart banks less, and the chase camera settles instead of snapping.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.6 <em>you are driving</em></h3>
+        <ul>
+          <li><b>No more ghost inputs.</b> Arrow keys pressed on a settings slider no longer stay latched as steering, a finger released anywhere on screen ends the steering drag, and a thumb resting on the glass does nothing until it moves.</li>
+          <li><b>AUTO-THROTTLE</b> in Control Setup: ON cruises so you can concentrate on steering, OFF means the kart only pulls while your thumb is on the pad and coasts down when you let go.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.5 <em>handling, scenery, controls</em></h3>
+        <ul>
+          <li><b>Downtown scenery is off the road.</b> Blocks, landmarks and billboards now keep clear of the tarmac — Neon Heights went from 29 buildings on the track to none.</li>
+          <li><b>Acceleration while steering.</b> The speed penalty starts on the verge instead of 1.3 units inside the road, cruise is higher, and surge and steering need a shorter thumb throw.</li>
+          <li><b>Boost survives a corner.</b> Drift now needs a firmer steer, so ordinary cornering stays precise.</li>
+          <li><b>Fire button</b> sits in the thumb corner with hold-to-repeat, and tapping the track fires without interrupting a steer.</li>
+          <li><b>Wheels roll.</b> Each kart's body and four wheels are now separate meshes, so the wheels spin with speed and the front pair steers into the corner.</li>
+          <li><b>Trackside detail.</b> Chevron boards on the sharpest corners, bunting down the start straight, and snowfall on Frostbite Pass.</li>
+          <li><b>Weather and wildlife.</b> Dust motes and heat haze over Canyon Dusk, gulls circling Coral Cay.</li>
+          <li><b>Skid marks.</b> Slide through a corner and your tyres leave marks that stay on the road for the rest of the race.</li>
+          <li><b>New Control Setup</b> — steering sensitivity, fire button size, fire thumb side and tap-to-fire, saved per device.</li>
+          <li><b>Faster first race.</b> Kart and driver models compressed from 11.9 MB to 2.8 MB.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.4 <em>readability</em></h3>
+        <ul>
+          <li>HUD outlines no longer swallow small type: lap counter, timer, speed, boost bar, running order, fire label and checkpoint flash were all rebuilt.</li>
+          <li>Mini-map no longer covers the pause button; the order board clears the position plate.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>1.3 <em>first impressions</em></h3>
+        <ul>
+          <li>New place badge typeface — place, lap and total read at a glance.</li>
+          <li>Riders renamed: Foreign and Puff.</li>
+        </ul>
+      </article>
+      <p class="notes-build">BUILD <!--BUILD--></p>
+    </div>
+    <div class="sheet-foot">
+      <button id="notesDone" class="primary small">BACK TO THE GARAGE</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="careerPanel" hidden>
+  <div class="sheet career" role="dialog" aria-modal="true" aria-label="The Dispatch career">
+    <div class="sheet-head">
+      <div><div class="eyebrow">CAREER</div><h2>THE DISPATCH</h2></div>
+      <button class="sheet-close" id="careerClose" aria-label="Close career">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="career-top">
+        <div class="career-top-row"><b id="careerTotal">0</b><span>OF <b id="careerMax2">80</b> STARS</span><em id="careerRank">ROOKIE</em></div>
+        <div class="career-bar"><i id="careerBar"></i></div>
+        <div class="career-next" id="careerNext"></div>
+      </div>
+      <div class="career-detail" id="careerDetail"></div>
+      <div class="season-map" id="seasonMap"></div>
+      <div class="career-unlocks" id="careerUnlocks"></div>
+    </div>
+    <div class="sheet-foot">
+      <button id="careerRace" class="primary small">RACE THIS CIRCUIT</button>
+      <button id="careerDone" class="ghost">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modal" hidden>
+  <div class="modal" id="modalCard">
+    <div class="eyebrow" id="modalKicker">PIT STOP</div>
+    <h2 id="modalTitle">TAKE A BREATHER.</h2>
+    <p id="modalBody"></p>
+    <div id="results" hidden>
+      <div id="soloStage" class="sdStage" hidden></div>
+      <div class="result-hero">
+        <div class="result-plate"><b id="resultPlace">2ND</b><span id="resultPlaceLabel">PLACE</span></div>
+        <div class="result-copy"><strong id="resultHeadline">SO CLOSE TO THE WIN.</strong><small id="resultSub"></small></div>
+      </div>
+      <button id="shareResult" class="share-result-btn" type="button"><span class="sr-ic" aria-hidden="true">⇪</span> SHARE RESULT CARD</button>
+      <div class="result-stats" id="resultStats"></div>
+      <ol class="result-board" id="resultBoard"></ol>
+      <div class="career-result" id="careerResult" hidden></div>
+    </div>
+    <button id="resume" class="primary">BACK TO THE RACE ↗</button>
+    <button id="restart" class="secondary">BACK TO THE GARAGE</button>
+  </div>
+</div>
+
+<div id="loading" hidden role="status">
+  <div class="gridPoster"><img class="gridWord" src="/assets/brand/wordmark.webp" alt="Street Dealer">
+  <div class="gridSlash"></div><img id="gridPilot" alt="">
+  <div class="gridCaption"><span id="gridLabel"></span><strong id="gridName"></strong>
+  <div class="gridBar"></div><small id="loadStatus" aria-live="polite">Lining up the grid…</small></div></div></div>
+<div id="dev" hidden></div>
+
+<script id="sdNoLoupeJs">
+(function(){
+  var EDIT='input,textarea,select,[contenteditable=""],[contenteditable="true"]';
+  var KEEP=EDIT+',button,a,label,summary,[role="button"],[role="tab"],[role="slider"],[tabindex],.track,.driver';
+  function hit(t,sel){return !!(t&&t.closest&&t.closest(sel));}
+  function stop(e){ if(hit(e.target,EDIT))return; if(e.cancelable)e.preventDefault(); }
+  ['contextmenu','selectstart','gesturestart'].forEach(function(n){document.addEventListener(n,stop,{capture:true});});
+  function scrollable(t){
+    for(var e=t;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){
+      var cs=getComputedStyle(e),oy=cs.overflowY,ox=cs.overflowX;
+      if(((oy==='auto'||oy==='scroll')&&e.scrollHeight>e.clientHeight+1)||((ox==='auto'||ox==='scroll')&&e.scrollWidth>e.clientWidth+1))return true;
+    }
+    return false;
+  }
+  function gameArea(t){
+    if(!t||!t.closest)return false;
+    if(hit(t,KEEP))return false;
+    var menu=document.getElementById('menu');
+    var menuOpen=menu&&!menu.hidden&&getComputedStyle(menu).display!=='none'&&getComputedStyle(menu).visibility!=='hidden';
+    if(menuOpen&&hit(t,'#menu'))return false;
+    if(scrollable(t))return false;
+    if(t.id==='world'||t.id==='pad'||hit(t,'#pad'))return true;
+    if(menuOpen)return false;
+    return true;
+  }
+  function touch(e){ if(e.touches&&e.touches.length>1)return; if(!gameArea(e.target))return; if(e.cancelable)e.preventDefault(); }
+  document.addEventListener('touchstart',touch,{capture:true,passive:false});
+  document.addEventListener('touchmove',touch,{capture:true,passive:false});
+})();
+</script>
+<script type="module" src="/client.js?v=20261215k"></script>
+</body>
+</html>

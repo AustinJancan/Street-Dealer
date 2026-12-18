@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Model view</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#151a1f}
+  canvas{display:block}
+  #label{position:fixed;left:16px;top:14px;color:#dfffe0;font:14px monospace;white-space:pre;line-height:1.4;z-index:2}
+</style>
+</head>
+<body>
+<div id="label">loading…</div>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.187.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.187.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const params = new URLSearchParams(location.search);
+const angle = params.get('angle') || 'front';
+const which = params.get('model') || 'hero';
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#1b232b');
+const camera = new THREE.PerspectiveCamera(34, innerWidth/innerHeight, .1, 200);
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#22333a', 2.2));
+const key = new THREE.DirectionalLight('#fff4e2', 3.2); key.position.set(6,9,8); scene.add(key);
+const fill = new THREE.DirectionalLight('#8fd8ff', 1.2); fill.position.set(-7,4,-5); scene.add(fill);
+const grid = new THREE.GridHelper(16, 16, '#4d6b63', '#2b3c3a'); scene.add(grid);
+
+const loader = new GLTFLoader();
+const gltf = await loader.loadAsync('/assets/' + which + '.glb');
+const root = gltf.scene;
+const box = new THREE.Box3().setFromObject(root);
+const size = box.getSize(new THREE.Vector3());
+const center = box.getCenter(new THREE.Vector3());
+root.position.sub(center);
+root.position.y += size.y/2;
+const wrapper = new THREE.Group();
+wrapper.add(root);
+wrapper.scale.setScalar(4.7 / Math.max(size.x, size.z));
+wrapper.position.y = .1;
+scene.add(wrapper);
+
+// measurements in model local space, before wrapper scale
+const info = {
+  size: size.toArray().map(v=>+v.toFixed(3)),
+  min: box.min.toArray().map(v=>+v.toFixed(3)),
+  max: box.max.toArray().map(v=>+v.toFixed(3)),
+  scale: +(4.7/Math.max(size.x,size.z)).toFixed(3)
+};
+document.getElementById('label').textContent = which + '  ' + JSON.stringify(info);
+
+// model axes: red +X, green +Y, blue +Z
+const axes = new THREE.AxesHelper(3.2); axes.position.y = .1; scene.add(axes);
+
+const dist = 8.2;
+const views = {
+  front: [0, 4.0, dist],
+  back: [0, 4.0, -dist],
+  left: [-dist, 4.0, 0],
+  right: [dist, 4.0, 0],
+  top: [0.01, 11, 0.01],
+  three: [6.2, 4.6, 7.4]
+};
+camera.position.fromArray(views[angle] || views.front);
+camera.lookAt(0, 2.25, 0);
+
+renderer.render(scene, camera);
+</script>
+</body>
+</html>

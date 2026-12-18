@@ -1,0 +1,115 @@
+/* ==========================================================================
+   STREET DEALER — the mark
+   Loaded last so it owns the wordmark and the header labels.
+
+   The mark is the rendered 3D cartridge-label lockup: gold STREET with the
+   crown and the sparkle, six-colour DEALER, one heavy navy outline. It ships as
+   WebP with a PNG fallback and sits on a sunset label plate so the top-left of
+   the menu reads as the game's own badge rather than a line of type.
+   ========================================================================== */
+
+@font-face{
+  font-family:'N64 Display';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  /* 11 KB, latin subset — Titan One, self-hosted so the logotype never paints
+     in a fallback face while the network is slow. */
+  src:url('/assets/fonts/titan-one-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+2000-206F;
+}
+
+/* ---- the mark: no plate, no frame --------------------------------------- */
+/* The wordmark used to sit on a bordered cartridge label with a checkered
+   strip along the bottom edge. That outline read as a box drawn around the
+   logo, so the plate is gone: the lockup now stands on the header by itself,
+   with only its own drop shadow. */
+header .brand{
+  display:inline-flex;
+  align-items:center;
+  flex:0 0 auto;
+  text-decoration:none;
+  line-height:0;
+}
+.brand-plate{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  padding:2px 0;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+}
+.brand-plate picture{display:block;line-height:0}
+
+/* ---- the lockup --------------------------------------------------------- */
+.brand-logo{
+  position:relative;
+  display:block;
+  height:52px;
+  width:auto;
+  filter:drop-shadow(0 2px 0 rgba(4,14,16,.55));
+}
+
+/* Header labels are UI, not display: a flat condensed face holds its edge at
+   9-11px where the rounded display face would smear. */
+header .series{
+  font-family:'Anton Display','Barlow Condensed',Impact,sans-serif;
+  font-size:10px;
+  letter-spacing:2.4px;
+  color:#c6dbe4;
+  text-transform:uppercase;
+}
+header .series b{
+  color:#ffd166;
+  font-weight:400;
+  letter-spacing:3px;
+}
+
+/* Mobile: the mark keeps its own size and lets the three round buttons sit
+   beside it, now that it no longer carries a plate's padding. */
+@media (max-width:760px){
+  .brand-plate{padding:0;border-radius:0}
+  .brand-logo{height:42px}
+  header .series{font-size:9px;letter-spacing:1.8px}
+}
+@media (max-width:400px){
+  .brand-plate{padding:0}
+  .brand-logo{height:36px}
+}
+/* 320-370px phones: the mark steps down rather than the buttons. */
+@media (max-width:370px){
+  .brand-plate{padding:0}
+  .brand-logo{height:32px}
+}
+
+/* ---- the sound button: say what the mixer is doing ---------------------- */
+/* On a phone the old button printed the same note whether the soundtrack was
+   playing, waiting for a tap or switched off. It now carries three readable
+   states: a live note with a breathing ring, a dimmed note while it waits for
+   the first gesture, and a red cross when the player has switched it off. */
+#sound, #soundhud{
+  position:relative;
+  transition:color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+#sound.playing, #soundhud.playing{
+  color:#0b1a12;
+  background:#c5fa4b;
+  border-color:#e6ffb0;
+  box-shadow:0 0 0 0 rgba(197,250,75,.45);
+  animation:soundRing 2.2s ease-out infinite;
+}
+#sound.muted, #soundhud.muted{
+  color:#ff8b8b;
+  border-color:rgba(255,139,139,.5);
+  text-decoration:none;
+}
+@keyframes soundRing{
+  0%{box-shadow:0 0 0 0 rgba(197,250,75,.4)}
+  70%{box-shadow:0 0 0 9px rgba(197,250,75,0)}
+  100%{box-shadow:0 0 0 0 rgba(197,250,75,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  #sound.playing, #soundhud.playing{animation:none;box-shadow:0 0 0 2px rgba(197,250,75,.4)}
+}
