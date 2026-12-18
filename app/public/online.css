@@ -1,0 +1,41 @@
+#onlineBtn,#netPanel button,#netBadge{font:800 15px/1 'Barlow Condensed',sans-serif;letter-spacing:1px;border:1px solid #ffffff36;cursor:pointer;color:white;background:#263048;padding:12px 15px;border-radius:10px;touch-action:manipulation}
+#onlineBtn{display:inline-flex;align-items:center;gap:7px;color:#c5fa4b;background:#111b29;border-color:#c5fa4b70;white-space:nowrap;margin-left:auto;flex-shrink:0}
+#onlineBtn:before{content:'';border-radius:50%;background:#c5fa4b;box-shadow:0 0 9px #a1f945;width:7px;height:7px}
+#netPanel{margin:auto;padding:22px;border:1px solid #61708d;width:min(410px,94vw);max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:radial-gradient(ellipse at top right,#283b50,transparent 60%),#101622;color:#fff;border-radius:22px;font:600 14px/1.4 'DM Sans',sans-serif;box-sizing:border-box}
+#netPanel [hidden],#netBadge[hidden],#netPanel button[hidden]{display:none!important}
+#netPanel::backdrop{background:#060c19df}
+#netPanel h2{font:italic 900 38px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:10px 0}
+#netPanel p{color:#bcc8de;margin:12px 0;font-size:13px;overflow-wrap:anywhere}
+#netPanel .netHead,#netPanel #netInvite,#netPanel .netJoin,#netRows>div{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#netPanel .netHead,#netPanel label,#netPanel #netMsg,#netPanel small{font-size:12px;letter-spacing:1px;color:#c5fa4b}
+#netPanel #netClose{font:22px/1 sans-serif;padding:6px 10px}
+#netPanel input{display:block;min-width:0;width:100%;box-sizing:border-box;color:white;background:#070e19;border:1px solid #64718b;border-radius:10px;font:700 16px/1.2 'DM Sans',sans-serif;padding:13px;text-transform:uppercase;user-select:text;touch-action:auto}
+#netPanel label input{margin-top:5px}
+#netPanel .go{display:block;width:100%;margin:14px 0;background:#c5fa4b;color:#111828;font-size:19px;padding:15px}
+#netPanel button:disabled{opacity:.43}
+#netPanel #netExit{background:transparent;border:none;color:#c0cce0;width:100%}
+#netPanel #netKey{letter-spacing:4px;font:800 31px 'Barlow Condensed',sans-serif;color:#c5fa4b}
+#netRows>div{padding:10px 0;border-bottom:1px solid #ffffff1c}
+#netRows span{flex:1}#netRows b{color:#8395b4}
+#netBadge{position:fixed;top:calc(env(safe-area-inset-top) + 36px);left:50%;transform:translateX(-50%);z-index:100;pointer-events:auto;font-size:12px;background:#091119d9;color:#c5fa4b;padding:8px 11px}
+@media(max-width:700px){#onlineBtn{font-size:13px;padding:10px 8px;gap:4px}#menu header{gap:5px!important}#menu header .brand-logo{max-width:23vw}#netBadge{top:calc(env(safe-area-inset-top) + 46px);font-size:10px}}
+#netPanel .netDivider{display:flex;align-items:center;gap:10px;color:#e4ecff;font:800 14px 'Barlow Condensed',sans-serif;letter-spacing:2px;margin:18px 0 12px}
+.netDivider:before,.netDivider:after{content:'';height:1px;background:#fff3;flex:1}
+#netPanel #netCreate{background:#253953;border-color:#869ab4;color:white}
+#netPanel #netQuick{margin-bottom:6px}
+#netPanel #netQuick+p{margin-top:5px}
+#netPanel #netInvite[hidden]{display:none!important}
+@media(max-height:610px){#netPanel{padding:14px 20px}#netPanel h2{font-size:28px;margin:4px 0}#netPanel .go{padding:11px;margin:8px 0}#netPanel p{margin:5px 0}#netPanel .netDivider{margin:10px 0}}
+/* Keep the dial clear of the map on short landscape screens. */
+@media(max-height:430px) and (orientation:landscape){
+ body #hud .hx-topright{scale:.82;transform-origin:top right}
+ body #hud .hx-speed{scale:.9;transform-origin:bottom right}
+}
+@media(max-height:365px) and (orientation:landscape){
+ body #hud .hx-topright{scale:.68}
+ body #hud .hx-speed{scale:.81}
+}
+body #hud .hx-speed-read #speed,body #hud .hx-speed-read small{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;
+ -webkit-text-stroke:0!important;text-shadow:0 1px 3px #080d18,0 2px 5px #080d18!important;
+}

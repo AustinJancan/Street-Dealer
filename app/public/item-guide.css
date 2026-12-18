@@ -1,0 +1,15 @@
+#modalBody:has(.igSwitch){white-space:normal;display:block}
+#modalBody:has(.igSwitch)[hidden]{display:none!important}
+#modalCard:has(.igSwitch):has(#results[hidden]){max-height:94dvh;overflow-y:auto;touch-action:pan-y}
+#modalBody .igSwitch{display:grid;grid-template-columns:1fr 1.35fr;gap:5px;background:#050f20;padding:4px;border-radius:13px;margin:8px 0}
+#modalBody .igSwitch button{padding:7px 2px;min-height:42px;font:800 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.4px;cursor:pointer;border-radius:9px;color:#c9d9ea;background:transparent;border:0;touch-action:manipulation}
+#modalBody .igSwitch button[aria-pressed=true]{background:#c5fa4b;color:#091627}
+#modalBody .igPage[hidden]{display:none!important}
+#modalBody .igPage{max-height:clamp(140px,42dvh,420px);overflow-y:auto;touch-action:pan-y;text-align:left;scrollbar-color:#7793b6 #142840;scrollbar-width:thin;white-space:normal;text-transform:none;letter-spacing:normal}
+#modalBody .igPage h3{color:#8eefff;font:800 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1.5px;margin:14px 0 4px}
+#modalBody .igRow{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:10px;padding:10px 3px;border-bottom:1px solid #ffffff21}
+.igRow img{width:46px;height:46px;box-sizing:border-box;padding:3px;background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 26%,#142039),#070e1e);border:1px solid color-mix(in srgb,var(--ink) 55%,#101423);border-radius:12px}
+#modalBody .igRow b{font:800 17px/1 'Barlow Condensed',sans-serif;color:color-mix(in srgb,var(--ink) 68%,white);letter-spacing:.5px}
+#modalBody .igRow span,.igNote{display:block;color:#e2ecf7;font:500 13px/1.38 'DM Sans',sans-serif;margin-top:3px}
+.igNote{padding:8px 10px;background:#82d4ff12;border-radius:8px}
+#hud #slot0.filled:not(.reeling) #slotIcon{filter:drop-shadow(0 2px 1px #030919) drop-shadow(0 0 4px color-mix(in srgb,var(--item) 58%,transparent));transform:scale(1.08)}

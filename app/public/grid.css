@@ -1,0 +1,32 @@
+#netPanel .clubModes button{flex:1}
+#netPanel #clubRank{background:#ffcd47;color:#151934}
+#netPanel #club button[aria-pressed=true]{color:#caff24;border-color:currentColor}
+#netPanel{max-height:90dvh;overflow:auto}
+#netPanel #clubInvite[hidden],#loading[hidden]{display:none!important}
+#loading:not([hidden]){display:grid;place-items:center;background:linear-gradient(#080e2199,#070c1bfa),var(--trackArt) center/cover;overflow:hidden;z-index:5000}
+.gridPoster{isolation:isolate;position:relative;width:min(100vw,76dvh);height:100dvh;overflow:hidden;background:linear-gradient(167deg,#0508248a,transparent 50%,#050a1b 82%),var(--trackArt) center/cover;box-shadow:0 0 90px #040613}
+.gridPoster:before{content:'';position:absolute;inset:0;background:radial-gradient(#15123455 1px,transparent 1.4px) 0 0/5px 5px;mask-image:linear-gradient(white,transparent 58%)}
+.gridSlash{position:absolute;inset:32% -10% 29%;background:linear-gradient(90deg,#6426f6,#a023e4 53%,#ff2c82);transform:skewY(-17deg);border-block:4px solid white;opacity:.85;box-shadow:0 7px #13112c,0 14px #dbff22,0 -13px #171133,0 -15px #fff}
+.gridWord,#gridPilot{position:absolute;left:50%;transform:translateX(-50%);object-fit:contain}
+.gridWord{top:max(env(safe-area-inset-top),4%);width:59%;height:22%;filter:drop-shadow(0 7px 1px #0d102b88)}
+#gridPilot{top:23%;width:105%;height:51%;object-position:center bottom;filter:drop-shadow(6px 3px 0 #fcffffa8)}
+.gridCaption{position:absolute;inset:auto 0 0;padding:10dvh 7% max(12dvh,68px);text-transform:uppercase;background:linear-gradient(transparent,#05091cf7 34%,#05091c);text-align:left;color:white}
+#gridLabel{display:inline-block;font:italic 900 clamp(14px,2.3dvh,23px)/1 var(--race);background:#d5ff22;color:#0b0e25;transform:skew(-9deg);padding:6px 12px}
+#gridName{display:block;font:italic 900 min(11.5vw,7.4dvh)/1.04 var(--race);margin:9px 0 17px;letter-spacing:-.02em}
+.gridBar{height:8px;background:#272e4c;overflow:hidden;transform:skew(-22deg)}
+.gridBar:after{content:'';display:block;height:100%;width:55%;background:repeating-linear-gradient(90deg,#d5ff22 0 15px,#778e23 15px 17px);animation:gridFlow 1.35s linear infinite}
+@keyframes gridFlow{from{transform:translateX(-100%)}to{transform:translateX(185%)}}
+#loading #loadStatus{display:block;font:800 13px/1.25 system-ui;color:#ced6ee;letter-spacing:.12em;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.gridBar:after{animation:none;width:100%}}
+@media(orientation:landscape){.gridPoster{width:100vw}.gridWord{left:22%;top:8%;width:28%;height:36%}#gridPilot{left:75%;width:50%;top:0;height:100%}.gridCaption{padding:5% 7%;right:43%;background:linear-gradient(90deg,#05091c,transparent)}}
+.spray{position:absolute;left:1%;top:16%;font:italic 900 5cqw/.84 var(--race);text-transform:uppercase;color:#faffdd;letter-spacing:-.05em;transform:rotate(-11deg) skew(-9deg);text-shadow:-2px 2px #8410ef,2px 1px #111,-3px 4px #10112c;pointer-events:none;opacity:.9;white-space:nowrap}
+.spray i{display:inline;color:#cbff18;margin-left:0;font-size:.91em}
+.spray:after{content:'';display:block;background:#f047d3;height:6px;clip-path:polygon(0 38%,100% 0,83% 55%,77% 100%,74% 62%,12% 90%)}
+.cloudBar,#clubLive,.clubRow{font:700 13px/1.4 system-ui;color:#ddeaff;padding:7px 0}
+#clubLive{color:#bcff43}
+.cloudBar,.clubRow,#netPanel .clubModes{display:flex;align-items:center;gap:6px;margin:5px 0}
+.cloudBar span,.clubRow span{flex:1;overflow-wrap:anywhere}
+.cloudBar button,#netPanel #club button,#netPanel .clubRow button{font:800 13px system-ui;min-height:43px;padding:6px;border-radius:11px;margin:0;width:auto}
+.cloudBar button{color:white;background:#263853;border:1px solid #516580}
+#sdBay #gearPanel{position:absolute;top:26%;right:4%;color:#d6ff38;background:#080c24e8;z-index:2}#sdBay #baySheet:has(.bayRecord){max-height:65%}.bayRecord b{white-space:nowrap;color:#d5ff21}
+.spray{left:26%;top:23.5%;font-size:4.3cqw;transform:rotate(9deg) skew(-11deg)}

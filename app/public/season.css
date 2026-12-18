@@ -1,0 +1,128 @@
+#storyGo,#storyNext,#season button{font:900 14px system-ui;color:#ffe293;background:linear-gradient(120deg,#362816,#161e31);border:1px solid #f8c14999;border-radius:13px;min-height:44px;cursor:pointer;padding:8px 15px}
+#storyGo,#storyNext{width:100%;grid-column:1/-1;margin:3px auto 8px;letter-spacing:.04em}
+#season{box-sizing:border-box;width:min(92vw,420px);padding:26px;max-height:88dvh;overflow:auto;border:1px solid #ffc85c88;border-radius:24px;background:radial-gradient(ellipse at 5% 0%,#44351c,transparent 56%),#0b1323;color:white;font:600 16px/1.45 system-ui;text-align:left}
+#season::backdrop{background:#030915dc}
+#season small,#season b,#season strong{color:#ffd564}
+#season h2{max-width:75%;font:bold italic 29px/1 system-ui;margin:8px 0 26px}
+#season h3{margin:4px 0;font-size:22px}
+#season p{color:#d4ddee}
+#season button{margin:3px 0;min-width:44px}
+#season button:disabled{opacity:.35}
+#season #sRun{background:#ccff16;color:#10182e;width:55%}
+#season #sClose{float:right}
+.cloudBar,#clubLive,.clubRow{font:700 13px/1.4 system-ui;color:#ddeaff;padding:7px 0}
+#clubLive{color:#bcff43}
+.cloudBar,.clubRow,#netPanel .clubModes{display:flex;align-items:center;gap:6px;margin:5px 0}
+.cloudBar span,.clubRow span{flex:1;overflow-wrap:anywhere}
+.cloudBar button,#netPanel #club button,#netPanel .clubRow button{font:800 13px system-ui;min-height:43px;padding:6px;border-radius:11px;margin:0;width:auto}
+.cloudBar button{color:white;background:#263853;border:1px solid #516580}
+#netPanel .clubModes button{flex:1}
+#netPanel #clubRank{background:#ffcd47;color:#151934}
+#netPanel #club button[aria-pressed=true]{color:#caff24;border-color:currentColor}
+#clubList,#clubSend{max-height:25dvh;overflow:auto}
+#netPanel{max-height:90dvh;overflow:auto}
+#storyNext[hidden],#netPanel #clubInvite[hidden]{display:none}
+/* Season one • printed panels and a real-time model stage */
+#season{--hot:#dbff25;--title:var(--race,'Barlow Condensed',Impact,sans-serif);overscroll-behavior:contain;touch-action:manipulation}
+#season :is(h2,h3,button){font-family:var(--title);font-style:italic;font-weight:900;text-transform:uppercase}
+#season h2{line-height:.94;font-size:clamp(32px,9vw,43px)}
+#season button{font-size:17px}
+#season #sLibrary,#season #watch,#season #rideZero{width:100%;background:var(--hot);color:#101828;margin-top:13px}
+#season #sRun{background:#ffd05c}
+#season .brief{background-size:cover;background-position:center;border-radius:14px;min-height:128px;display:flex;flex-direction:column;justify-content:end;padding:13px;text-shadow:0 1px 6px black}
+#season .brief h3{font-size:28px;line-height:1}
+#season.library{padding:20px 18px;background:linear-gradient(155deg,#233553,#0b1121 30%);border-color:#617595;width:min(95vw,540px)}
+#season.library :is(small,p){color:#d2e5ff;font-size:13px}
+#season.library h2{margin-bottom:9px;font-size:44px}
+#season.library p{margin:4px 0}
+#season #chapGrid section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:24px}
+#season #chapGrid small{grid-column:1/-1;color:#deff55;text-transform:uppercase;letter-spacing:1.2px;font-size:12px}
+#season #chapGrid button{border:1px solid #627a974a;background:#1d2a40;border-radius:10px;color:#e2ecff;text-align:left;font-size:16px;padding:8px;margin:0;line-height:1.1}
+#season #chapGrid button:active{background:#51617b}
+#season #chapGrid .reveal{grid-column:1/-1;height:115px;position:relative;background-size:cover;background-position:center;overflow:hidden;padding:18px}
+.reveal img{height:152px;position:absolute;right:-3%;top:0;filter:drop-shadow(0 0 8px #88caff7a)}
+.reveal b,.reveal em{display:block;font-size:32px;position:relative;color:white}
+.reveal em{color:#d9ff43;font-size:15px;letter-spacing:.06em}
+#season.film{margin:auto;width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;padding:0;border:0;border-radius:0;background:#030917;overflow:hidden;display:none}
+#season.film[open]{display:grid;place-items:center}
+#season.film::backdrop{background:black}
+.filmFrame{position:relative;isolation:isolate;width:min(100vw,84dvh);height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#0a1023;box-sizing:border-box;cursor:pointer;min-height:0}
+.filmSky,.filmRay,.grain,.filmFrame:after{position:absolute;inset:0;pointer-events:none;z-index:-3}
+.filmSky{background:linear-gradient(#080e2b70,#01122a22 45%,#040a18),var(--back) center/cover;filter:saturate(1.35) contrast(1.12)}
+.filmRay{background:radial-gradient(ellipse closest-side at 67% 38%,var(--tint),transparent 99%),repeating-linear-gradient(-48deg,transparent 0 20px,#fff2 21px,transparent 24px 79px);mix-blend-mode:screen;opacity:.7}
+.grain{z-index:-1;opacity:.21;background:radial-gradient(#121224 1px,transparent 1.5px) 0 0/4px 4px;mask-image:linear-gradient(70deg,black,transparent 45%,transparent 72%,black)}
+.filmFrame:after{content:'';z-index:-1;background:linear-gradient(180deg,#040b21cc 0%,transparent 16%,transparent 45%,#06091d80 60%,#06091d 78%)}
+.filmFrame header,.filmFrame footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.filmFrame header{margin-top:max(10px,env(safe-area-inset-top));background:#070c24de;color:white;padding:4px 4% 4px 6%;font:italic 900 clamp(20px,6vw,31px)/1 var(--title);text-transform:uppercase;border-bottom:2px solid var(--tint);transform:skewY(-1deg)}
+.filmFrame header b:before{content:'// ';color:var(--hot)}
+#season #exitFilm{background:none;border:none;color:var(--hot);padding-inline:4px}
+.filmFrame .role,#filmStage,.parcelIcon{position:absolute;left:50%;top:8%;height:68%;width:auto;max-width:none;object-fit:contain;transform:translateX(-50%);z-index:-2;filter:drop-shadow(0 6px 1px #041223) drop-shadow(0 0 14px #45649d5c) saturate(1.18) contrast(1.08)}
+.filmFrame .role{animation:sdInk .32s ease-out both;object-position:top}
+#filmStage{width:100%;height:54%;top:9%;opacity:0;transition:opacity .28s;filter:drop-shadow(0 14px 14px #030917bb)}
+#filmStage.lit{opacity:1}
+.parcelIcon{top:29%;color:var(--tint);font-size:78px}
+.filmFrame:has(#filmStage.lit) :is(.role,.parcelIcon){display:none}
+.filmCopy{padding:0 5% max(20px,env(safe-area-inset-bottom));position:relative;animation:sdUp .26s ease-out}
+#season .filmCopy small{font:900 12px/1.4 system-ui;display:table;background:#040919d9;color:white;padding:5px 10px;letter-spacing:.1em;text-transform:uppercase}
+#season .filmCopy h2{margin:0 0 -3px;background:var(--hot);color:#080e20;display:table;max-width:100%;padding:6px 25px 6px 15px;font-size:clamp(24px,4.1dvh,39px);transform:skew(-10deg);box-shadow:6px 0 #060c18,9px 0 var(--hot)}
+#season .filmCopy p{background:linear-gradient(135deg,#071022f5,#172643e0);margin:0;color:white;border:1px solid #afcaf980;border-radius:0 14px 14px 14px;padding:17px;line-height:1.28;font-size:clamp(17px,2.5dvh,23px);font-weight:650;min-height:3em}
+#season .filmCopy strong{display:block;font-size:13px;letter-spacing:.07em;color:var(--tint);margin-top:8px}
+#season .filmCopy footer{margin-top:13px}
+#season footer button{color:white;background:#15223d;border-color:#738eac66;padding:10px}
+#season #sVoice{font-size:14px}
+#season footer span{font:800 12px system-ui;color:#c5d0e8}
+#season #nextFilm{background:var(--hot);border:0;color:#0b111e;font-size:21px;min-width:30%}
+#season:is(.boss,.post) .filmCopy h2{color:white;background:none;box-shadow:none;font-size:clamp(40px,8.8dvh,84px);line-height:.93;text-shadow:0 4px #10131b,0 0 27px var(--tint);padding:0 0 12px;letter-spacing:-.025em;transform:skew(-5deg)}
+#season.boss small,#season.post small{background:var(--hot);color:#12152b;transform:skew(-9deg)}
+#season.tape .filmSky,#season.tape .role{filter:sepia(.88) contrast(1.1)}
+#season.tape .grain{background:repeating-linear-gradient(#ffffff30 0 1px,#0009 1px 3px);mask-image:none;opacity:.36}
+#season.post .filmSky{filter:hue-rotate(55deg) brightness(.47)}
+@keyframes sdInk{from{opacity:0;transform:translateX(-44%)}}
+@keyframes sdUp{from{opacity:0;translate:0 16px}}
+@media(orientation:landscape) and (max-height:640px){
+ .filmFrame{width:100vw}
+ .filmFrame .role,#filmStage,.parcelIcon{left:22%;height:85%;top:17%;width:48%}
+ .filmCopy{margin-left:43%;padding:0 3% 8px;max-height:calc(100dvh - 70px);overflow:auto}
+ #season .filmCopy p{padding:10px;min-height:0;font-size:15px}
+ #season .filmCopy footer{margin-top:4px}
+ #season:is(.boss,.post) .filmCopy h2{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){#season *{animation:none!important;transition:none!important}}
+#season.boss .filmCopy h2{font-size:min(8.3dvh,15vw,78px);white-space:nowrap;letter-spacing:-.035em}
+#season.post .filmCopy h2{font-size:min(6dvh,10vw,58px)}
+#season.boss .filmSky{filter:saturate(1.25) brightness(.5) blur(2px)}
+#season.boss #filmStage{filter:drop-shadow(0 12px 6px #010717cc) drop-shadow(0 0 4px #a1dcff58)}
+#season.boss .filmFrame:before,#season.post .filmFrame:before{content:"";position:absolute;inset:-50%;pointer-events:none;z-index:-2;background:repeating-linear-gradient(120deg,transparent 2px 39px,#bcf6ff29 40px,#c4eeff0a 41px,transparent 50px 54px);animation:rainStreak 3s linear infinite}
+#season.post .filmSky{background:linear-gradient(#200c3d99,#17063882),url(/assets/courses/belmont.jpg) 80% center/cover;filter:hue-rotate(42deg) brightness(.43)}
+#season.loot .filmSky{filter:brightness(.57)}
+@keyframes rainStreak{to{translate:0 108px}}
+@media(orientation:landscape) and (max-height:640px){#season.boss .filmCopy h2{font-size:32px}}
+#season #castGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#season #castGrid button{border-radius:10px;overflow:hidden;background:radial-gradient(circle at 42% 38%,#476592,#18273e 65%);position:relative;aspect-ratio:.8;padding:0;border:1px solid #8193b980}
+#castGrid img{height:100%;width:100%;object-fit:cover;object-position:50% 0}
+#castGrid b{font:italic 900 17px/1 var(--title);position:absolute;bottom:0;left:0;right:0;padding:23px 0 8px;color:white;background:linear-gradient(transparent,#050c1c 70%)}
+#season #seeCast,#season #goStory{width:100%;background:#1d314c;color:#d5f8ff;border:1px solid #668194}
+#season #castGrid button:last-child{border-color:#24efff;grid-column:1/-1;aspect-ratio:3.1}
+#castGrid button:last-child img{object-position:center 20%}
+#ctlGraphics button[data-quality=ultra]{letter-spacing:0}
+/* Dialogue and recovered dashcam panels */
+.filmFrame .linkup,.filmFrame .lost{position:absolute;pointer-events:none;overflow:hidden;transform:skew(-6deg);background:#070e20;border:2px solid var(--tint);box-shadow:4px 5px #050827;z-index:1}
+.linkup{right:5%;top:44%;width:24%;height:14%;max-height:128px}
+.linkup img{width:115%;height:100%;transform:skew(6deg);object-fit:cover;object-position:50% 12%;background:linear-gradient(145deg,#5084a6,#142448)}
+.linkup b{position:absolute;left:0;bottom:0;padding:2px 7px;background:#040b1c;font:italic 900 15px var(--title)}
+.filmFrame .lost{left:6%;right:6%;top:47%;padding:9px 13px;background:#0a0d18e6;border-color:#e7ce9d}
+#season .lost b{font:700 11px monospace;color:#ffa896;display:block}
+.lost span{font:italic 900 clamp(18px,5vw,30px) var(--title);color:#ffedce;text-transform:uppercase}
+@media(orientation:portrait){
+#season:is(.story,.ending,.tape) .role{height:min(59dvh,134vw);top:10%;mask-image:linear-gradient(black 74%,transparent 100%)}
+}
+@media(max-height:740px),(orientation:landscape){.linkup,.lost{display:none}}
+#season.lastShot .filmSky{filter:brightness(.44) saturate(1.55);background-image:url(/assets/courses/belmont.jpg)}
+#season.Keeper .filmRay{background:radial-gradient(ellipse at 50% 30%,#ff9e603e,transparent 70%)}
+#season.Liberator .filmRay{background:radial-gradient(ellipse at 50% 30%,#30def445,transparent 70%)}
+#season.lastShot #filmStage{top:10%;height:52%}
+#season.signal:not(.boss) .role{animation:radioPulse 2.2s ease-in-out infinite alternate}
+@keyframes radioPulse{from{filter:drop-shadow(0 0 4px #3ceeff80)}to{filter:drop-shadow(0 0 21px #3ceeffbf) brightness(1.14)}}
+@media(prefers-reduced-motion:reduce){#season.signal:not(.boss) .role{animation:none}}
+@media(orientation:landscape) and (max-height:640px){#season.lastShot #filmStage{height:75%}}
+#season .rivalHint{border-left:3px solid #dafa42;font-size:14px;line-height:1.4;padding-left:12px;color:#e4edbf} @media(orientation:portrait){#season:is(.story,.ending,.tape).foreign .role{height:min(56dvh,113vw);top:12%}}

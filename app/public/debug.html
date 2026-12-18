@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>debug</title>
+<style>body{background:#111;color:#9f9;font:13px monospace;padding:16px;white-space:pre-wrap}iframe{width:900px;height:600px;border:1px solid #333}</style>
+</head><body>
+<div id="out">loading…</div>
+<iframe id="f" src="/"></iframe>
+<script>
+const out = document.getElementById('out');
+const log = [];
+window.addEventListener('error', e => log.push('TOP ERROR ' + e.message));
+const f = document.getElementById('f');
+f.addEventListener('load', () => {
+  const w = f.contentWindow, d = f.contentDocument;
+  log.push('loaded ' + d.title);
+  w.addEventListener('error', e => log.push('IFRAME ERROR ' + e.message + ' @' + e.filename + ':' + e.lineno));
+  setTimeout(() => {
+    try {
+      const s = d.getElementById('start');
+      log.push('start onclick type: ' + typeof s.onclick);
+      log.push('loading hidden before: ' + d.getElementById('loading').hidden);
+      log.push('menu hidden before: ' + d.getElementById('menu').hidden);
+      s.click();
+      log.push('clicked');
+      setTimeout(() => {
+        log.push('loading hidden after: ' + d.getElementById('loading').hidden);
+        log.push('menu hidden after: ' + d.getElementById('menu').hidden);
+        log.push('modal hidden: ' + d.getElementById('modal').hidden);
+        log.push('modal title: ' + d.getElementById('modalTitle').textContent);
+        log.push('modal body: ' + d.getElementById('modalBody').textContent.slice(0, 400));
+        log.push('load status: ' + d.getElementById('loadStatus').textContent);
+        log.push('hud hidden: ' + d.getElementById('hud').hidden);
+        log.push('dev: ' + d.getElementById('dev').textContent.slice(0, 300));
+        out.textContent = log.join('\n');
+      }, 6000);
+    } catch (e) {
+      log.push('THROW ' + e.message);
+      out.textContent = log.join('\n');
+    }
+  }, 2500);
+});
+</script>
+</body></html>

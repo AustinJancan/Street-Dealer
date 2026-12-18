@@ -1,0 +1,26 @@
+{
+  "name": "higgsfield-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/client-entry.js --outfile public/client.js --target browser --minify && bun run check:logic && tsc --noEmit && bun run scripts/build.mjs",
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check:logic": "bun run scripts/check-logic.mjs",
+    "test:layout": "playwright test"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.20.1",
+    "@cloudflare/workers-types": "5.20260804.1",
+    "@playwright/test": "^1.47.0",
+    "@types/three": "^0.187.0",
+    "playwright": "^1.65.2",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10",
+    "wrangler": "4.118.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,101 @@
+/* Race instruments share one high contrast surface on every track. */
+body #hud #posPlate,body #hud #speedPod{
+  box-sizing:border-box;
+  background:linear-gradient(145deg,rgba(33,45,65,.96),rgba(7,14,26,.94) 75%)!important;
+  border:1px solid #c6e1ff52!important;
+  box-shadow:inset 0 1px #ffffff12,0 3px 10px #03091c42!important;
+  filter:none!important;
+  padding:0!important;
+  border-radius:15px!important;
+  overflow:visible;
+}
+body #hud #posPlate{
+  --ink:#c5fa4b;
+  left:max(10px,env(safe-area-inset-left,0px));
+  top:calc(12px + env(safe-area-inset-top,0px));
+  width:94px;height:80px;
+  display:grid;place-items:center;
+}
+body #hud #posPlate[data-place="1"]{--ink:#ffdc51;border-color:#ffdc51bf!important}
+body #hud #posPlate .hx-pos-num{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  gap:6px;filter:none;background:none!important;transform:none;animation:none;
+}
+body #hud #posPlate #rank,body #hud #posPlate #rankSuffix,
+body #hud #speedPod #speed,body #hud #speedPod .hx-speed-read small{
+  background:none!important;color:white!important;-webkit-text-fill-color:currentColor!important;
+  -webkit-text-stroke:0!important;letter-spacing:0;filter:none!important;text-shadow:none!important;
+  font-family:'Anton Display','Barlow Condensed',Impact,sans-serif;font-weight:400;
+  line-height:1;margin:0;padding:0;transform:skewX(-7deg);font-variant-numeric:tabular-nums;
+}
+body #hud #posPlate #rank{font-size:70px;min-width:.49em;text-align:center}
+body #hud #posPlate #rankSuffix{
+  font:900 23px/1 'Barlow Condensed',sans-serif;color:var(--ink)!important;
+  text-transform:uppercase;display:grid;justify-items:center;gap:6px;
+}
+body #hud #posPlate #rankSuffix:after{
+  content:'';display:block;width:24px;height:12px;
+  background:conic-gradient(from 90deg,currentColor 25%,transparent 0 50%,currentColor 0 75%,transparent 0) 0 0/8px 8px;
+}
+body #hud #posPlate .hx-driver{display:none}
+@media(prefers-reduced-motion:no-preference){
+  body #hud #posPlate.bump .hx-pos-num{animation:place-shift .24s ease-out}
+}
+@keyframes place-shift{from{transform:translateY(3px) scale(.94)}55%{transform:translateY(-1px) scale(1.045)}to{transform:none}}
+body #hud #speedPod{
+  width:114px;height:84px;display:block;
+  transform-origin:bottom right;
+}
+body #hud #speedPod #dial{
+  position:absolute;inset:0 0 auto;width:100%;height:71%;transform:none;opacity:1;
+}
+body #hud #speedPod .hx-speed-read{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;margin:0;filter:none;
+  padding-top:5px;
+}
+body #hud #speedPod #speed{font-size:36px}
+body #hud #speedPod .hx-speed-read small{
+  font:900 10px/1 'Barlow Condensed',sans-serif;letter-spacing:1.6px;
+  color:#d2e3f4!important;transform:none;padding-left:2px;
+}
+body #hud #speedPod .hx-turbo,body #hud #speedPod .hx-drift{
+  position:absolute;left:14%;width:72%;height:4px;bottom:7px;margin:0;
+  border:0;background:#364158;border-radius:4px;overflow:hidden;
+}
+body #hud #speedPod .hx-turbo i{background:#58e5ff;box-shadow:none}
+body #hud #speedPod .hx-drift{bottom:7px;z-index:1}
+body #hud #speedPod .hx-drift.on + .hx-turbo{bottom:2px;height:2px}
+@media(max-width:700px),(max-height:510px){
+ body #hud #posPlate{width:80px;height:68px}
+ body #hud #posPlate #rank{font-size:60px}
+ body #hud #posPlate #rankSuffix{font-size:21px}
+ body #hud #posPlate #rankSuffix:after{width:20px}
+ body #hud #speedPod{width:96px;height:74px}
+ body #hud #speedPod #speed{font-size:31px}
+ body #hud #speedPod .hx-speed-read{gap:1px;padding-top:4px}
+}
+@media(min-width:701px) and (min-height:511px){
+ body #hud #posPlate{width:110px;height:88px}
+ body #hud #posPlate #rank{font-size:80px}
+ body #hud #posPlate #rankSuffix{font-size:28px}
+}
+/* Midair readout sits in the open area between the kart and the instruments. */
+body #hud #jumpCue{
+  --ink:#f9ce56;position:absolute;left:50%;bottom:clamp(80px,15%,170px);z-index:14;
+  transform:translateX(-50%);box-sizing:border-box;display:flex;align-items:center;
+  justify-content:center;gap:8px;height:38px;padding:0 14px 3px 10px;
+  background:linear-gradient(110deg,#09172df7,#162940ea);border:1px solid #c7ebff63;
+  border-radius:10px;color:var(--ink);overflow:hidden;white-space:nowrap;
+  box-shadow:0 4px 14px #00102436;pointer-events:none;font:italic 900 19px/1 var(--race,sans-serif);
+  font-variant-numeric:tabular-nums;letter-spacing:.6px;
+}
+body #hud #jumpCue[hidden]{display:none!important}
+#jumpCue b{color:white}#jumpCue strong:empty{display:none}
+#jumpCue i{position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--ink);transform-origin:left}
+#jumpCue svg{width:18px;flex-shrink:0}
+@media (max-height:490px){body #hud #jumpCue{bottom:6%;height:30px;font-size:16px}}
+
+body #hud #tideCue{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);bottom:clamp(80px,15%,170px);padding:8px 13px;border:1px solid #acebff77;border-radius:10px;background:#082743ed;font:italic 900 17px/1.1 var(--race,sans-serif);letter-spacing:.55px;white-space:nowrap;z-index:13}
+body #hud #tideCue[hidden],body #hud:has(#jumpCue:not([hidden])) #tideCue{display:none!important}
+@media (max-height:490px){body #hud #tideCue{bottom:6%}}

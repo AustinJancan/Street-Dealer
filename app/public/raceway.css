@@ -1,0 +1,43 @@
+#menu .race-actions{display:grid;grid-template-columns:1fr 1.45fr;gap:9px;margin:9px 0 15px;position:relative;z-index:2}
+#menu .race-actions button,#circuitPicker button{appearance:none;cursor:pointer;touch-action:manipulation;font:900 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.35px;border-radius:12px;min-height:46px;color:#f2f7ff;background:#152039;border:1px solid #53607a;padding:8px 6px}
+#menu #circuitPickerBtn{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;white-space:nowrap;background:linear-gradient(#1e3048,#0c1628)}
+#circuitPickerBtn svg{width:16px;height:16px;fill:#c5fa4b}
+#menu #enterCourse{background:linear-gradient(115deg,#deff82,#bcf83c);color:#081226;border:1px solid #edffc2;box-shadow:0 3px 0 #608026;font-size:18px;transform:skewX(-4deg)}
+#enterCourse::after{content:'›';padding-left:9px}
+#menu .race-actions button:active,#circuitList button:active{translate:0 2px}
+#circuitPicker{overflow:hidden;padding:0;width:min(790px,94vw);color:#fff;background:#08121ff7;border:1px solid #49637a;border-radius:20px;box-shadow:0 16px 75px #000c;margin:auto}
+#circuitPicker::backdrop{background:#020714d9;backdrop-filter:blur(6px)}
+#circuitPicker .catalog{display:flex;flex-direction:column;max-height:86dvh;padding:14px}
+#circuitPicker .catHead{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 0 12px}
+#circuitPicker h2{margin:0;font:italic 26px/1.1 'Anton Display',Impact,sans-serif;color:white;letter-spacing:.7px}
+#circuitPicker .catHead small{color:#cbff5c;font:900 12px/1.8 'Barlow Condensed',sans-serif;letter-spacing:2px}
+#circuitPicker #closePicker{font-size:25px;min-width:44px}
+#circuitList{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));overflow:auto;overscroll-behavior:contain;padding:3px;touch-action:pan-y;scrollbar-color:#486477 transparent}
+#circuitPicker #circuitList button{padding:8px;position:relative;min-height:105px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;background-size:cover;background-position:50% 50%;gap:5px;border:1px solid #364c65}
+#circuitPicker #circuitList button:disabled{cursor:default;filter:saturate(.42)}
+#circuitPicker #circuitList button[aria-pressed=true]{box-shadow:0 0 0 2px #c8ff54;border-color:#111f37}
+#circuitList small{border-radius:6px;background:#061022df;display:block;padding:3px 6px;color:var(--c);font-size:14px;margin-bottom:auto}
+#circuitList strong{line-height:1;text-shadow:0 1px 4px #000}
+#circuitList span{color:#c8ff54;font-size:11px;letter-spacing:1px}
+#circuitList button:disabled span{color:#ffe68e}
+#circuitList button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(max-width:670px){#circuitList{grid-template-columns:repeat(2,minmax(0,1fr))}#circuitPicker #circuitList button{min-height:90px;font-size:15px}}
+@media(max-height:470px){#circuitPicker .catalog{max-height:88dvh;padding:8px}#circuitList{grid-template-columns:repeat(4,minmax(0,1fr))}#circuitPicker #circuitList button{min-height:90px}}
+body #hud #driveFeedback{
+ --hue:#77edff;position:absolute;pointer-events:none;z-index:3;bottom:clamp(82px,15%,170px);left:50%;translate:-50% 0;
+ width:clamp(135px,37vw,175px);height:37px;display:flex;justify-content:center;align-items:center;gap:8px;
+ border:1px solid #d8edfa57;border-radius:12px;overflow:hidden;background:linear-gradient(128deg,#203853f2,#071429f5);
+ box-shadow:0 4px 14px #00131c40;color:white;font:italic 900 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.4px;
+}
+body #hud #driveFeedback[hidden],body #hud:has(#jumpCue:not([hidden]),#tideCue:not([hidden]),#returnTag:not([hidden])) #driveFeedback{display:none}
+#driveFeedback span{font:bold 16px/1 sans-serif;letter-spacing:-2px;color:var(--hue)}
+#driveFeedback i{position:absolute;bottom:0;left:0;width:100%;height:4px;background:var(--hue);transform-origin:left;box-shadow:0 -2px 10px var(--hue)}
+@media(max-height:490px){body #hud #driveFeedback{height:29px;bottom:6%;font-size:14px}}
+@media(max-width:355px){#menu #enterCourse{font-size:15px}#menu #circuitPickerBtn{font-size:13px}}
+#ctlPanel .race-quality{grid-template-columns:minmax(0,1fr);gap:9px}
+#ctlGraphics{display:grid;grid-template-columns:.83fr 1.65fr 1.26fr .86fr;gap:4px}
+#ctlGraphics button{min-width:0;letter-spacing:.04em;padding:0 2px;font-size:clamp(11px,3.1vw,14px)}
+#ctlGraphics button:focus-visible{outline:2px solid white;outline-offset:1px}
+#graphicsHint{font-size:12px;color:#cee2da;line-height:1.4}
+@media(max-width:365px){#ctlGraphics{grid-template-columns:1fr 1fr}}
+#ctlPanel #ctlDone{display:flex;align-items:center;justify-content:center}

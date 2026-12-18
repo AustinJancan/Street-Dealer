@@ -1,0 +1,282 @@
+/* Kart picker: landscape machine cards, deliberately different from the
+   portrait driver cards so the two steps do not read as the same choice. */
+#karts.driver-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 620px) {
+  #karts.driver-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+#karts .driver {
+  aspect-ratio: auto;
+  padding: 10px 10px 12px;
+  align-items: stretch;
+}
+#karts .driver img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #f7f7f7;
+}
+#karts .driver strong {
+  font-size: 13px;
+  letter-spacing: .5px;
+  margin-top: 8px;
+}
+#karts .driver .tag {
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  opacity: .8;
+}
+#karts .driver .livery { display: none; }
+
+/* locked characters reuse the kart lock language */
+.driver.locked { opacity: .55; filter: saturate(.5); }
+.driver-lock {
+  margin-left: auto;
+  font: 800 8px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.2px;
+  color: #ffd53e;
+  background: #00000066;
+  border: 1px solid #ffd53e66;
+  border-radius: 999px;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+
+/* ---------- driver roster as a slider ----------
+   Eleven drivers in a four-column grid made the row a wall of cards. It is a
+   snap strip now: you see the current pick and its neighbours, and swipe. */
+#drivers {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 8px;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+}
+#drivers::-webkit-scrollbar { display: none; }
+#drivers .driver {
+  flex: 0 0 23%;
+  scroll-snap-align: center;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  #drivers .driver { flex: 0 0 42%; }
+}
+
+/* ---------- asset skeletons ----------
+   A shimmer block wherever an image or canvas has not painted yet, so a slow
+   connection looks like loading instead of a broken grid. */
+@keyframes skelShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+.skel {
+  background-image: linear-gradient(90deg, #0e1a23 25%, #1a2c39 37%, #0e1a23 63%);
+  background-size: 400% 100%;
+  animation: skelShimmer 1.3s linear infinite;
+  border-radius: 6px;
+  color: transparent !important;
+}
+#driverCanvas { background-image: linear-gradient(90deg, #0e1a23 25%, #1a2c39 37%, #0e1a23 63%); background-size: 400% 100%; animation: skelShimmer 1.3s linear infinite; }
+#driverCanvas.painted { animation: none; background: none; }
+
+/* Both pickers are compact snap strips: the garage has to fit on one phone
+   screen, so rows show a couple of cards and the rest is a swipe away. */
+#drivers, #karts {
+  display: flex !important;
+  grid-template-columns: none !important;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 8px;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+}
+#drivers::-webkit-scrollbar, #karts::-webkit-scrollbar { display: none; }
+#drivers .driver, #karts .driver {
+  flex: 0 0 30%;
+  scroll-snap-align: center;
+  min-width: 0;
+  height: 88px !important;
+}
+#karts .driver { height: 104px !important; }
+@media (max-width: 700px) {
+  #drivers .driver, #karts .driver { flex: 0 0 38%; height: 96px !important; }
+  #karts .driver { height: 108px !important; }
+}
+
+/* Kart cards: picture only, filling the row, nothing to clip. */
+#karts .driver {
+  padding: 0 !important;
+  overflow: hidden;
+  position: relative;
+  background: #0e1820;
+}
+#karts .driver img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  border-radius: 0 !important;
+  display: block;
+}
+#karts .driver .livery { position: absolute; left: 8px; bottom: 8px; }
+#karts .driver .kart-lock { position: absolute; left: 6px; right: 6px; bottom: 6px; text-align: center; }
+
+/* Kart cards: one width rule that wins outright.
+   The old 4-column grid rules were still setting a width on .driver, so the
+   flex basis was being ignored and cards collapsed to their content. A clamp
+   in viewport units resolves continuously at every width — no breakpoints to
+   fall between, and no chance of a 70 px card on a wide screen. */
+#karts .driver,
+#karts.driver-grid .driver {
+  flex: 0 0 clamp(132px, 26vw, 260px) !important;
+  width: clamp(132px, 26vw, 260px) !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: 132px !important;
+}
+
+/* Drivers keep the same treatment, one notch smaller so the two rows read as
+   a pair rather than two different sizes of card. Enlarged on phones: the art
+   is the only way to tell fifteen characters apart, and at 112 px the faces
+   were too small to read on a 390 px screen. */
+#drivers .driver,
+#drivers.driver-grid .driver {
+  flex: 0 0 clamp(150px, 42vw, 230px) !important;
+  width: clamp(150px, 42vw, 230px) !important;
+  height: clamp(150px, 42vw, 230px) !important;
+}
+
+/* The card is 260 px wide; the picture has to be too. An older rule was
+   pinning every .driver img to a 70 px thumbnail, which is what left the kart
+   floating in the corner of its own card. */
+#karts .driver img,
+#karts.driver-grid .driver img,
+#drivers .driver img,
+#drivers.driver-grid .driver img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  display: block;
+  border-radius: 0 !important;
+}
+
+/* Kart art fills the card as a background image. */
+#karts .driver {
+  background-image: var(--art) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+#menu { overscroll-behavior: contain; }
+#drivers, #karts { scroll-behavior: auto !important; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+#drivers .driver, #karts .driver { transform: translateZ(0); backface-visibility: hidden; }
+#drivers .driver img { object-position: 50% 18% !important; }
+#drivers .driver[data-driver="11"] img, #drivers .driver[data-driver="12"] img { object-position: 50% 8% !important; transform: scale(1.14); transform-origin: 50% 18%; }
+/* Snap was fighting every programmatic scroll: the row jumped back to the
+   previous snap point, which is the stutter. Free scrolling, no snap. */
+#drivers, #karts { scroll-snap-type: none !important; }
+
+/* Driver cards and kart cards are the same object now: full-bleed art in a
+   square, name in a caption strip along the bottom, nothing black inside. */
+#drivers .driver {
+  background-image: var(--art) !important;
+  background-size: cover !important;
+  background-position: 50% 22% !important;
+  background-repeat: no-repeat !important;
+  padding: 0 !important;
+  overflow: hidden;
+  position: relative;
+  display: block;
+}
+#drivers .driver img { display: none !important; }
+#drivers .driver strong.name,
+#karts .driver strong.name {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 5px 4px 4px;
+  background: linear-gradient(180deg, transparent, #05080ce6 40%);
+  font: 800 10px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.2px;
+  text-align: center;
+  color: #eaf3f6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#drivers .driver .num, #drivers .driver .livery { display: none !important; }
+
+/* Locked cards must say what they cost. The badge was being squeezed to the
+   bottom edge of a 260px card and clipped to just "STARS". It is a pill in the
+   top-left corner now, never truncated. */
+#karts .driver .kart-lock,
+#drivers .driver .driver-lock,
+#drivers .driver .kart-lock {
+  position: absolute !important;
+  top: 6px !important;
+  left: 6px !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  min-width: 0;
+  padding: 3px 6px !important;
+  border-radius: 999px;
+  background: #05080ce6;
+  border: 1px solid #ffd53e88;
+  color: #ffd53e !important;
+  font: 800 9px/1 'Barlow Condensed', sans-serif !important;
+  letter-spacing: .8px;
+  white-space: nowrap;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  z-index: 3;
+}
+#karts .driver .kart-lock { content: none; }
+
+/* The requirement must be readable at a glance. A corner pill was still being
+   lost against the art, so a locked card now carries a full-width band across
+   its bottom edge: "★ 32 STARS", centred, never clipped. */
+#karts .driver.locked .kart-lock,
+#drivers .driver.locked .driver-lock,
+#karts .driver.locked .driver-lock {
+  position: absolute !important;
+  left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important;
+  display: block !important;
+  padding: 6px 4px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #05080c00, #05080cf2 45%) !important;
+  color: #ffd53e !important;
+  font: 800 11px/1 'Barlow Condensed', sans-serif !important;
+  letter-spacing: 1.2px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  z-index: 4;
+}
+#karts .driver.locked, #drivers .driver.locked { filter: saturate(.75) brightness(.85); }
+
+/* Locked karts state their price on the card itself, small enough not to
+   collide with the name and clear of the livery stripe. */
+.kart-pick .kart-lock {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: #08131bcc;
+  border: 1px solid #ffd16666;
+  color: #ffd166;
+  font: 800 9px/1 'Barlow Condensed', system-ui, sans-serif;
+  letter-spacing: .8px;
+  pointer-events: none;
+}

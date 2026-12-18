@@ -1,0 +1,128 @@
+/* ==========================================================================
+   STREET DEALER — steering control
+   Loaded last so it owns the touch control's look.
+
+   DRAG mode (the phone default) makes the control read as what it is: a
+   left/right rail under the thumb. It is deliberately quiet — a ghost rail with
+   a small knob, dimmed further while the thumb is still, because the road is
+   what the player is watching.
+   ========================================================================== */
+
+#pad:not(.stick) #padring{
+  width:172px;
+  height:58px;
+  border-radius:29px;
+  border:1px solid rgba(197,250,75,.22);
+  background:linear-gradient(90deg, rgba(197,250,75,.08), rgba(197,250,75,.015) 34%, rgba(197,250,75,.015) 66%, rgba(197,250,75,.08));
+  box-shadow:0 0 16px rgba(197,250,75,.09);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 12px;
+  opacity:.75;
+}
+
+/* Hairline tick at the centre of the rail: the neutral point the thumb returns
+   to when it lets go. */
+#pad:not(.stick) #padring::after{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:1px;
+  height:14px;
+  border-radius:1px;
+  background:rgba(197,250,75,.16);
+  transform:translate(-50%,-50%);
+}
+
+#pad .pad-arrow{
+  font-style:normal;
+  font-weight:900;
+  font-family:'Barlow Condensed', Impact, sans-serif;
+  font-size:21px;
+  line-height:1;
+  color:rgba(233,255,224,.2);
+  transform:translateY(-1px);
+  transition:color .14s ease, text-shadow .14s ease, transform .14s ease;
+}
+
+#pad.lock-left .pad-arrow.l,
+#pad.lock-right .pad-arrow.r{
+  color:rgba(233,255,224,.8);
+  text-shadow:0 0 10px rgba(197,250,75,.6);
+  transform:translateY(-1px) scale(1.12);
+}
+
+/* The two-axis stick keeps the round ring and has no arrows. */
+#pad.stick .pad-arrow{display:none}
+
+#pad:not(.stick) #padknob{
+  width:42px;
+  height:42px;
+  background:radial-gradient(circle at 50% 38%, rgba(246,255,220,.92), rgba(197,250,75,.72) 60%, rgba(120,190,20,.7));
+  box-shadow:0 0 12px rgba(197,250,75,.3);
+  opacity:.85;
+}
+
+/* A still thumb: the rail drops back to a ghost so the road is unobstructed,
+   and comes back the moment the thumb moves again. */
+#pad.active.quiet #padring{opacity:.45}
+#pad.active.quiet #padknob{opacity:.65}
+#pad.quiet .pad-arrow{opacity:.55}
+
+/* Letting go: the knob slides back to the neutral tick instead of vanishing
+   under the thumb, so the release reads as "returning to straight". */
+#pad.releasing #padknob{
+  transition:transform .13s cubic-bezier(.2,.8,.3,1), opacity .18s ease;
+}
+#pad.releasing #padring{
+  transition:opacity .2s ease;
+}
+
+/* The control setup rows use the same segment buttons as the rest of the sheet;
+   STEERING borrows the row so the two styles sit side by side. */
+#ctlSteerMode button{min-width:52px}
+
+
+/* ==========================================================================
+   Control sheet, fire button, and the invisible steering control
+   ========================================================================== */
+
+/* 88vh overshoots the visible viewport on a phone — 100vh counts space the URL
+   bar is covering — which pushed the DONE button off the bottom of the sheet.
+   dvh follows the visible area, and the safe-area padding keeps the footer
+   clear of the home indicator. */
+.sheet-wrap{
+  padding:max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+  align-items:center;
+  overflow:auto;
+}
+.sheet{max-height:calc(100vh - 28px);}
+@supports (height:1dvh){
+  .sheet{max-height:calc(100dvh - 28px);}
+}
+.sheet-foot{padding-bottom:max(14px, env(safe-area-inset-bottom));}
+.sheet-foot .primary{flex:1 1 auto;}
+
+/* The launch hint teaches three gestures now, so it wraps inside the screen
+   instead of running off both edges on a phone. */
+#swipehint{
+  max-width:min(88vw, 420px);
+  white-space:normal;
+  text-align:center;
+  line-height:1.55;
+}
+
+/* Fire button hidden on request; tapping the track still fires. */
+html.nofire #fire{display:none !important;}
+
+/* DRAG steering draws nothing at all during a race: no rail, no knob, no lock
+   glow. The thumb knows where it landed, and the hint line covers the first
+   few seconds of the first race. */
+#pad:not(.stick) #padring,
+#pad:not(.stick) #padknob{
+  opacity:0;
+  box-shadow:none;
+  transition:none;
+}

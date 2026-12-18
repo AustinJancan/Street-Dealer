@@ -1,0 +1,174 @@
+/* Garage kart tuning: two trade-off sliders funded by career stars. Sits under
+   the kart row, so the machine you just picked is the one you are adjusting. */
+
+.tune-panel {
+  margin-top: 9px;
+  padding: 9px 11px 10px;
+  border-radius: 14px;
+  border: 2px solid #ffffff1f;
+  background: #0b131acc;
+  box-shadow: 0 6px 16px #00000055, inset 0 1px 0 #ffffff12;
+}
+
+.tune-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font: 800 9px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 2.2px;
+  color: #c5fa4b;
+  margin-bottom: 7px;
+}
+.tune-head #tunePool {
+  color: #ffd53e;
+  letter-spacing: 1.2px;
+  text-align: right;
+}
+
+.tune-axis + .tune-axis { margin-top: 8px; }
+
+.tune-legend {
+  display: flex;
+  justify-content: space-between;
+  font: 700 7.5px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.6px;
+  color: #9fb0c2;
+  margin-bottom: 4px;
+}
+
+/* the slider itself: chunky track, big gold thumb, 44 px of touch height */
+.tune-axis input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  background: transparent;
+  touch-action: pan-y;
+}
+.tune-axis input[type='range']::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid #241a12;
+  background:
+    linear-gradient(90deg, #2ea3ff 0%, #2ea3ff 50%, #ff8a1f 50%, #ff8a1f 100%);
+  box-shadow: inset 0 2px 4px #00000066, inset 0 -1px 0 #ffffff22;
+}
+.tune-axis input[type='range']::-moz-range-track {
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid #241a12;
+  background: linear-gradient(90deg, #2ea3ff 0%, #2ea3ff 50%, #ff8a1f 50%, #ff8a1f 100%);
+}
+.tune-axis input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #fff2b0, #ffd53e 52%, #d08b0a 100%);
+  border: 3px solid #241a12;
+  box-shadow: 0 3px 0 #241a12, 0 6px 10px #00000066;
+}
+.tune-axis input[type='range']::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #fff2b0, #ffd53e 52%, #d08b0a 100%);
+  border: 3px solid #241a12;
+  box-shadow: 0 3px 0 #241a12;
+}
+.tune-axis input[type='range']:disabled { opacity: 0.45; }
+.tune-axis input[type='range']:disabled::-webkit-slider-thumb { background: #6f6255; }
+
+.tune-axis b {
+  display: block;
+  font: 800 8.5px/1.3 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.4px;
+  color: #dfe9ee;
+  margin-top: 1px;
+}
+
+@media (max-height: 720px) {
+  .tune-panel { margin-top: 6px; padding: 7px 10px 8px; }
+  .tune-axis input[type='range'] { height: 24px; }
+  .tune-axis + .tune-axis { margin-top: 4px; }
+}
+
+/* collapsed by default: one summary line, sliders on tap */
+.tune-head {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 22px;
+  align-items: center;
+  margin-bottom: 0;
+}
+.tune-panel.open .tune-head { margin-bottom: 7px; }
+.tune-sum {
+  font-style: normal;
+  margin-left: 7px;
+  color: #93a7b6;
+  letter-spacing: 1px;
+}
+.tune-caret {
+  display: inline-block;
+  margin-left: 5px;
+  color: #c5fa4b;
+  font-style: normal;
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+.tune-panel.open .tune-caret { transform: rotate(180deg); }
+.tune-body { display: none; }
+.tune-panel.open .tune-body { display: block; }
+.tune-head:focus-visible {
+  outline: 2px solid #c5fa4b;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Tuning was technically there and practically invisible. The panel now reads
+   as a call to action: gold rule, gold "★ N FREE" counter, and one plain line
+   that says what a star buys. */
+.tune-panel {
+  border: 1px solid #ffd16688 !important;
+  box-shadow: 0 0 0 1px #ffd1662e, 0 8px 22px #00000055 !important;
+}
+.tune-panel .tune-head {
+  background: linear-gradient(90deg, #ffd1661f, #ffd16608 65%, transparent) !important;
+}
+.tune-panel .tune-title {
+  font-size: 12px !important;
+  letter-spacing: 1.4px !important;
+  color: #ffe6a8 !important;
+}
+.tune-panel .tune-pool {
+  color: #ffd166 !important;
+  font-weight: 800 !important;
+}
+.tune-panel .tune-promo {
+  padding: 7px 12px 9px;
+  font: 700 9px/1.45 'Barlow Condensed', system-ui, sans-serif;
+  letter-spacing: .9px;
+  text-transform: uppercase;
+  color: #d8b874;
+  border-top: 1px solid #ffd16622;
+}
+.tune-panel.open .tune-promo { display: none; }
+
+/* Results card: on a desktop window shorter than the card, RACE AGAIN and
+   BACK TO THE GARAGE sat below the fold with no way to scroll to them. The card
+   now scrolls inside the viewport and the two buttons stay pinned in view. */
+#modal{overflow-y:auto;overscroll-behavior:contain}
+#modalCard{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+#modalCard.as-results #resume{position:sticky;bottom:58px;z-index:2}
+#modalCard.as-results #restart{position:sticky;bottom:0;z-index:2;background:#101b26}
+/* A press that is buffered until the weapon can go. */
+.fire-button.queued{outline:2px solid var(--course,#c5fa4b);outline-offset:2px}
+
+/* Short landscape with the FIRE button on the left: the race-order board runs down
+   into it, so it is scaled from its top-left corner to clear the button. */
+@media (max-height:420px) and (orientation:landscape){.fire-left #hud .hx-board{transform:scale(.78);transform-origin:top left}}

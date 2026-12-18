@@ -1,0 +1,485 @@
+/* In-race HUD restyle: chunkier arcade typography and cleaner panels, closer to
+   the blocky reference. Gameplay rendering is untouched — this file only
+   changes type, colour, borders and shadows on the existing markup. */
+
+#hud {
+  --hx-font: 'Anton Display', 'Arial Black', 'Barlow Condensed', Impact, sans-serif;
+  --hx-ink: #0a0e13;
+  --hx-panel: #0d1219;
+  --hx-panel-2: #141a23;
+  --hx-edge: #ffffff1f;
+  --hx-gold: #ffd53e;
+  --hx-orange: #ff8a1f;
+}
+
+/* ---------- chunky outlined numerals ---------- */
+#hud .hx-pos-num b,
+#hud #lapNow,
+#hud #lapTotal,
+#hud .hx-speed-read b,
+#hud #score,
+#hud #deliveries,
+#hud #rank {
+  font-family: var(--hx-font);
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(180deg, #fff3b0 0%, var(--hx-gold) 42%, var(--hx-orange) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--hx-ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 5px 0 var(--hx-ink)) drop-shadow(0 10px 14px #00000066);
+}
+
+#hud .hx-pos-num b { font-size: 92px; line-height: .82; }
+#hud .hx-pos-num span { font-size: 30px; }
+#hud #lapNow, #hud #lapTotal { font-size: 34px; }
+#hud .hx-lap-digits i { color: #ffffffcc; font-size: 22px; }
+
+/* ---------- panels: one dark card family ---------- */
+#hud .hx-driver,
+#hud .hx-item-tag,
+#hud .hx-lap,
+#hud .hx-board,
+#hud .hx-map,
+#hud .hx-score,
+#hud .hx-speed {
+  background: color-mix(in srgb, var(--hx-panel) 88%, transparent);
+  border: 2px solid var(--hx-edge);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px #00000055, inset 0 1px 0 #ffffff14;
+  backdrop-filter: blur(8px);
+}
+
+#hud .hx-driver { padding: 7px 11px; gap: 8px; }
+#hud .hx-driver b { font-family: var(--hx-font); font-size: 17px; letter-spacing: .5px; }
+#hud .hx-driver span { font-size: 10px; letter-spacing: 1.4px; opacity: .8; }
+
+/* ---------- item slots ---------- */
+#hud .hx-slot {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--hx-panel-2);
+  border: 2px solid #ffffff1a;
+  box-shadow: inset 0 2px 0 #ffffff10, 0 3px 8px #00000044;
+}
+#hud .hx-slot.is-active { border-color: var(--hx-gold); box-shadow: 0 0 0 2px #ffd53e33, 0 4px 12px #00000055; }
+#hud .hx-slot.rainbow { background: conic-gradient(from 210deg, #ff4d6d, #ffd53e, #58e36b, #46c8ff, #b06bff, #ff4d6d); }
+
+/* the labels under the slots read as small dark pills, like the reference */
+#hud .hx-item-tag { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 999px; }
+#hud .hx-item-tag em { font-style: normal; font-size: 9px; letter-spacing: 1.6px; color: #e7edf5; }
+#hud .hx-cp { font-size: 9px; letter-spacing: 1.4px; color: #9fb0c2; }
+#hud .hx-cp b { color: var(--hx-gold); font-family: var(--hx-font); }
+
+/* ---------- lap + clock ---------- */
+#hud .hx-lap { padding: 7px 12px; gap: 10px; }
+#hud .hx-lap-main small { font-size: 8px; letter-spacing: 2px; color: #9fb0c2; }
+#hud #clock {
+  font-family: var(--hx-font);
+  font-size: 16px;
+  letter-spacing: .5px;
+  color: #eef4ff;
+  background: #00000055;
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+#hud .hx-lap-buttons button {
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  background: var(--hx-panel-2);
+  border: 2px solid #ffffff1a;
+  color: #dfe8f2;
+}
+
+/* ---------- standings ---------- */
+#hud .hx-board-head { font-size: 8px; letter-spacing: 2px; color: #9fb0c2; }
+#hud .hx-row {
+  border-radius: 9px;
+  padding: 4px 8px 4px 4px;
+  background: #0b1017b3;
+  border: 1px solid #ffffff12;
+}
+#hud .hx-row .p {
+  font-family: var(--hx-font);
+  font-size: 13px;
+  color: #c8d3e0;
+  width: 14px;
+  text-align: center;
+}
+#hud .hx-row .av {
+  width: 24px; height: 24px;
+  border-radius: 7px;
+  display: grid; place-items: center;
+  font-family: var(--hx-font);
+  font-size: 13px;
+  color: #0a0e13;
+  background: var(--c, #58e36b);
+  box-shadow: inset 0 -2px 0 #00000033;
+}
+#hud .hx-row span { font-size: 10px; letter-spacing: 1px; color: #dbe4ef; }
+#hud .hx-row.you {
+  background: #58e36b26;
+  border-color: #58e36b7a;
+  box-shadow: 0 0 12px #58e36b33;
+}
+#hud .hx-row.you span { color: #b9ffc4; }
+
+/* ---------- score + deliveries: purple cards ---------- */
+#hud .hx-score { padding: 8px 10px; gap: 8px; }
+#hud .hx-score-row {
+  background: linear-gradient(180deg, #5836a0, #3d2378);
+  border: 2px solid #8f6bff4d;
+  border-radius: 10px;
+  padding: 5px 9px;
+}
+#hud .hx-score-row small { font-size: 8px; letter-spacing: 1.8px; color: #d9ccff; }
+#hud #combo { background: var(--hx-gold); color: #2a1a05; border-radius: 6px; font-family: var(--hx-font); }
+
+/* ---------- speed + turbo ---------- */
+#hud .hx-speed { padding: 6px 10px 8px; }
+#hud .hx-speed-read small { font-size: 9px; letter-spacing: 2px; color: #9fb0c2; }
+#hud .hx-turbo { height: 8px; border-radius: 999px; background: #1a2230; border: 1px solid #ffffff1a; overflow: hidden; }
+#hud .hx-turbo i { background: linear-gradient(90deg, #58e36b, #ffd53e, #ff6a3d); border-radius: 999px; }
+
+/* ---------- fire button: big red circle, hexagon feel ---------- */
+#hud .hx-fire {
+  background: radial-gradient(circle at 50% 32%, #ff6a5c, #e02424 58%, #a81212 100%);
+  border: 3px solid #ffffff3d;
+  box-shadow: 0 8px 0 #7d0b0b, 0 14px 26px #00000088, inset 0 3px 0 #ffffff33;
+}
+#hud .hx-fire b { font-family: var(--hx-font); letter-spacing: .8px; }
+#hud .hx-fire:active { transform: translateY(3px); box-shadow: 0 5px 0 #7d0b0b, 0 10px 18px #00000088; }
+
+/* ---------- big centre callouts ---------- */
+#hud #event, #countdown {
+  /* N64 Display is the self-hosted Titan One (brand.css): fat, rounded figures
+     that read as a Mario-Kart slate rather than a condensed headline. The fill
+     is solid on purpose — a gradient clipped to text drops out on iOS Safari,
+     which is exactly where this screen gets played. */
+  font-family: 'N64 Display', 'Titan One', 'Arial Rounded MT Bold', 'Arial Black', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(112px, 31vw, 196px);
+  line-height: .84;
+  letter-spacing: -2px;
+  color: #ffd53e;
+  background: none;
+  -webkit-text-fill-color: #ffd53e;
+  -webkit-text-stroke: 17px #0a0e13;
+  paint-order: stroke fill;
+  text-shadow: 0 12px 0 #0a0e13, 0 18px 0 #00000055, 0 30px 36px #00000077;
+  animation: cdPop .56s cubic-bezier(.19, 1.5, .4, 1) both;
+}
+#countdown:empty { display: none; }
+@keyframes cdPop {
+  0% { transform: scale(1.75) rotate(-7deg); opacity: 0; }
+  42% { transform: scale(.94) rotate(1.6deg); opacity: 1; }
+  72% { transform: scale(1.02) rotate(-.6deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* career sheet CTA: the shared .primary layout pushes its label to the left,
+   which reads as a mis-centred button in a narrow panel */
+#careerRace {
+  justify-content: center;
+  text-align: center;
+  letter-spacing: 1.4px;
+}
+
+/* ---------- weapon pickup: four-frame stepped bounce ----------
+   The plate keeps its arrival pop; the artwork inside it now bounces in four
+   held poses at 100 ms a frame. Stepped holds rather than easing is what makes
+   a bounce read as a sprite animation instead of a CSS tween. Shared by every
+   item, so shield, oil and star land exactly like the shell and nitro tank. */
+@keyframes itemBounce4 {
+  0%   { transform: translateY(0)    scale(1, 1); }
+  25%  { transform: translateY(2px)  scale(1.14, 0.86); }
+  50%  { transform: translateY(-9px) scale(0.9, 1.12); }
+  75%  { transform: translateY(1px)  scale(1.06, 0.94); }
+  100% { transform: translateY(0)    scale(1, 1); }
+}
+#hud .hx-slot.pop img {
+  transform-origin: 50% 78%;
+  animation: itemBounce4 0.4s step-end 2 both;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud .hx-slot.pop img { animation: none; }
+}
+
+/* ---------- fire button: N64 controller button ----------
+   A moulded red button in a cream bezel and dark housing, with a glossy cap
+   and a thick ledge underneath, so pressing it reads as physical travel. The
+   old version was a flat gradient disc with no depth. */
+#hud .hx-fire {
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  gap: 1px;
+  padding: 0;
+  background:
+    radial-gradient(118% 100% at 50% 14%, #ff9d88 0%, #f04a32 38%, #c3160f 70%, #821009 100%);
+  border: 5px solid #24100c;
+  box-shadow:
+    0 0 0 4px #e4d4b2,
+    0 0 0 8px #2b211c,
+    0 12px 0 #3a2a22,
+    0 20px 26px rgba(0, 0, 0, 0.6),
+    inset 0 -12px 16px rgba(0, 0, 0, 0.38),
+    inset 0 8px 10px rgba(255, 255, 255, 0.3);
+  transition: transform 0.06s linear;
+}
+/* glossy cap on the upper half of the plastic */
+#hud .hx-fire::before {
+  content: '';
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 7%;
+  height: 36%;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+/* moulded seam just inside the rim */
+#hud .hx-fire::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 236, 208, 0.26);
+  pointer-events: none;
+}
+#hud .hx-fire .hx-fire-ico {
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  /* a dark keyline keeps the white missile from dissolving into the red */
+  filter: drop-shadow(0 0 1px #3a0600) drop-shadow(0 0 1px #3a0600) drop-shadow(0 3px 0 rgba(58, 6, 0, 0.95));
+  position: relative;
+  z-index: 2;
+}
+#hud .hx-fire b {
+  position: relative;
+  z-index: 2;
+  font-family: 'N64 Display', 'Titan One', 'Arial Black', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  font-style: normal;
+  letter-spacing: 0.6px;
+  color: #fff3dd;
+  -webkit-text-stroke: 4px #2a0b06;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #2a0b06;
+}
+#hud .hx-fire small {
+  position: relative;
+  z-index: 2;
+  font-family: 'N64 Display', 'Titan One', sans-serif;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #ffdcc4;
+  opacity: 0.9;
+  -webkit-text-stroke: 2.4px #2a0b06;
+  paint-order: stroke fill;
+}
+/* ready state blinks in two held frames rather than smoothly glowing */
+#hud .hx-fire.ready {
+  animation: n64FireReady 1.1s step-end infinite;
+}
+@keyframes n64FireReady {
+  0%, 49% { filter: none; }
+  50%, 100% { filter: drop-shadow(0 0 13px #ffcf4dcc); }
+}
+#hud .hx-fire:active,
+#hud .hx-fire.firing {
+  transform: translateY(7px) scale(0.98);
+  box-shadow:
+    0 0 0 4px #e4d4b2,
+    0 0 0 8px #2b211c,
+    0 4px 0 #3a2a22,
+    0 8px 14px rgba(0, 0, 0, 0.55),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.45),
+    inset 0 6px 10px rgba(255, 255, 255, 0.22);
+}
+#hud .hx-fire.firing {
+  filter: brightness(1.15) drop-shadow(0 0 22px #ff9f3dcc);
+}
+@media (max-width: 520px), (max-height: 780px) {
+  #hud .hx-fire { width: 74px; height: 74px; border-width: 4px; }
+  #hud .hx-fire b { font-size: 13px; }
+  #hud .hx-fire .hx-fire-ico { width: 24px; height: 24px; }
+}
+@media (max-height: 700px) {
+  #hud .hx-fire { width: 66px; height: 66px; }
+  #hud .hx-fire b { font-size: 12px; }
+}
+
+/* ---------- top-right: lap stacked over the map, never on top of it -------- */
+#hud .hx-topright {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+#hud .hx-topright .hx-lap,
+#hud .hx-topright .hx-map {
+  position: static;
+  top: auto;
+  right: auto;
+  margin: 0;
+}
+
+/* lap plate: solid backing so the digits never sit on the road texture */
+#hud .hx-lap {
+  padding: 8px 10px;
+  gap: 5px;
+  background: #0b131af2;
+  border: 2px solid #ffffff26;
+  border-radius: 12px;
+}
+#hud .hx-lap-main small {
+  font: 800 8px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  color: #9fb0c2;
+}
+#hud .hx-lap-digits { display: flex; align-items: baseline; gap: 2px; }
+#hud #lapNow,
+#hud #lapTotal {
+  font-family: 'N64 Display', 'Arial Black', sans-serif;
+  font-size: 30px;
+  line-height: 1;
+  color: #ffd53e;
+  -webkit-text-stroke: 3px #0a0e13;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0a0e13;
+  background: none;
+  -webkit-text-fill-color: #ffd53e;
+  filter: none;
+}
+#hud .hx-lap-digits i { font-size: 20px; color: #ffffff; opacity: 0.6; }
+#hud #clock {
+  font-family: 'N64 Display', 'Arial Black', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: #eef4ff;
+  background: #00000066;
+  border-radius: 8px;
+  padding: 2px 8px;
+}
+
+/* map: bigger and given a proper plate, since it was the least readable panel */
+#hud .hx-map {
+  width: 146px;
+  padding: 7px 7px 5px;
+  background: #0a1218f5;
+  border: 2px solid #ffffff2e;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px #00000066, inset 0 1px 0 #ffffff14;
+}
+#hud .hx-map #minimap { width: 130px; height: 104px; }
+#hud .hx-map small {
+  font: 800 8.5px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.8px;
+  color: #dfe9ee;
+}
+
+/* score and deliveries: lifted off black so the numbers can be read */
+#hud .hx-score {
+  background: #131c26f5;
+  border: 2px solid #ffffff26;
+  padding: 8px 10px;
+  gap: 7px;
+}
+#hud .hx-score-row {
+  background: linear-gradient(180deg, #3d2c72, #241a45);
+  border: 2px solid #8f6bff59;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+#hud .hx-score-row small { color: #d6c9ff; }
+#hud #score,
+#hud #deliveries {
+  font-family: 'N64 Display', 'Arial Black', sans-serif;
+  font-size: 26px;
+  color: #ffffff;
+  -webkit-text-stroke: 2px #0a0e13;
+  paint-order: stroke fill;
+  background: none;
+  -webkit-text-fill-color: #ffffff;
+  filter: none;
+}
+#hud #combo {
+  font-family: 'N64 Display', sans-serif;
+  background: #ffd53e;
+  color: #2a1a05;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* the message pill is 10 px type: a 3 px outline turned it into a black bar,
+   and nowrap let a long line run across the whole screen */
+#hud #event {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  line-height: 1.25;
+  max-width: 62vw;
+  white-space: normal;
+  -webkit-text-stroke: 0;
+  filter: none;
+  color: #eaffd0;
+  text-align: center;
+}
+
+/* phones: the chunky scale has to come down or the panels collide */
+@media (max-width: 700px) {
+  #hud .hx-pos-num b { font-size: 64px; }
+  #hud .hx-topright { top: calc(env(safe-area-inset-top, 0px) + 8px); right: 8px; gap: 6px; }
+  #hud .hx-lap { padding: 6px 8px; }
+  #hud #lapNow, #hud #lapTotal { font-size: 24px; -webkit-text-stroke: 2.4px #0a0e13; }
+  #hud .hx-lap-digits i { font-size: 16px; }
+  #hud #clock { font-size: 13px; }
+  #hud .hx-map { width: 126px; padding: 6px; }
+  #hud .hx-map #minimap { width: 112px; height: 90px; }
+  #hud .hx-score { padding: 6px 8px; }
+  #hud .hx-score-row { padding: 4px 7px; }
+  #hud #score, #hud #deliveries { font-size: 22px; }
+  #hud .hx-slot { width: 38px; height: 38px; }
+  #hud #event { max-width: 70vw; font-size: 10px; }
+}
+
+/* The message pill must never grow into the play area, whatever other sheet
+   says: it is a one-line status, not a banner. */
+#hud #event {
+  font-size: clamp(10px, 2.4vw, 13px) !important;
+  max-width: min(62vw, 340px) !important;
+  /* One line, clipped. Wrapping turned a short status into a tall block that
+     sat over the road; a truncated single line cannot do that. */
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.9px;
+  line-height: 1.3;
+  height: auto !important;
+  padding: 4px 10px 5px;
+}
+
+/* The HUD is click-through so a thumb on the road still steers. That also made
+   the item box a dead target: taps fell through to the steering pad, so a
+   weapon in hand had nothing that could fire it. The box opts back in. */
+#slot0, .hx-slot, .hx-slots { pointer-events: auto; }
+#fire { pointer-events: auto; }
+#fire.spent { opacity: .5; filter: saturate(.45); }
+
+/* The shield burst: the item box flashes white while a shield is eating a hit,
+   so a ring on the ground can never be read as a held item. */
+#slot0.blocked { box-shadow: 0 0 0 2px #ffffffcc, 0 0 18px #bfefffaa !important; }
